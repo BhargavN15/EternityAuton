@@ -50,10 +50,10 @@ lemlib::ControllerSettings lateral_controller(10, // proportional gain (kP)
                                               0, // integral gain (kI)
                                               8, // derivative gain (kD)
                                               0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
+                                              0.2, // small error range, in inches
+                                              20, // small error range timeout, in milliseconds
+                                              1, // large error range, in inches
+                                              200, // large error range timeout, in milliseconds
                                               0 // maximum acceleration (slew)
 );
 
@@ -147,7 +147,7 @@ int states[numStates] = {0, -143};
 int descorePos = -1050;
 int currState = 0;
 int target = 0;
-double kp = 0.5;
+double kp = 0.25;
 
 bool targetSet = false;
 bool manualControl = false;
@@ -248,7 +248,7 @@ bool isRingBlue(double ringHue) {
 bool isRingRed(double ringHue) {
   //since color is measured from 0 - 359 and red could fall on either side since its at 0, the values are a little weird
   const float RED_MIN = 320; // minimum hue red could be detected as
-  const float RED_MAX = 80; // maximum hue red could be detected as
+  const float RED_MAX = 50; // maximum hue red could be detected as
   return ringHue < RED_MAX || ringHue > RED_MIN; // only return as true if detected hue is within the range we set
 }
 
@@ -269,8 +269,8 @@ std::int32_t getNextHookCycle() {
 
 // function checks if the hook is in front of the optical sensor; used in color sort
 bool isHookAtSensor(std::int32_t intakePosition) {
-  int min = 670; // minimum hook remainder
-  int max = 870; // maximum hook remainder
+  int min = 50; // minimum hook remainder
+  int max = 450; // maximum hook remainder
 
   std::int32_t remainder = intakePosition % HOOK_CYCLE; // calculate the remainder
 
@@ -338,13 +338,15 @@ void handleConveyor1() {
       // restart conveyor after 500 milliseconds to allow the ring to fly out
       pros::delay(500);
       intake.move_velocity(200);
-	}
+	  }
   }
 }
 
+
 void wrapHandleConveyor() {
 	while (true) {
-		handleConveyor1();
+		//handleConveyor1();
+    handleConveyor1();
 		pros::delay(5);
 	}
 }
@@ -736,6 +738,51 @@ chassis.moveToPoint(-14.61, 18.35, 1000); // Flipped y
 //ladybrown.move_relative(-500, 100);
 }
 
+void redSoloAWP() {
+  _isAllianceColorBlue = false;
+  chassis.moveToPoint(0, 10, 700);
+  chassis.moveToPose(-1.51 , 10.82, 67, 1000);
+  ladybrown.move_absolute(-143, 200);
+  pros::delay(200);
+  intake.move(127);
+  pros::delay(400);
+  intake.move(0);
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  chassis.moveToPoint(-21.31, -0.07, 1500, {.forwards = false, .minSpeed = 70, .earlyExitRange = 1});
+  chassis.moveToPoint(-29.09, -4.61, 500, {.forwards = false, .maxSpeed = 60}); //timeout was 2000
+  pros::delay(100);
+  mogo.set_value(true);
+  chassis.turnToHeading(-130.28, 750);
+  ladybrown.move_absolute(0, 200);
+  intake.move(127);
+  chassis.moveToPoint(-48.36, -18.86, 1500);
+  chassis.swingToHeading(-180, lemlib::DriveSide::LEFT, 750);
+  chassis.moveToPoint(-51.87, -32.96, 500);
+  //chassis.swingToHeading(-145, lemlib::DriveSide::LEFT, 500);
+  chassis.moveToPoint(-45.09, -20.81, 750, {.forwards = false, .minSpeed = 70, .earlyExitRange = 1});
+  chassis.turnToHeading(140, 500, {.minSpeed = 10, .earlyExitRange = 5});
+  chassis.moveToPoint(-35.74, -32.89, 750);
+  chassis.turnToHeading(34.22, 500);
+  chassis.moveToPose(-12.5, 4.36, 4.38, 1000, {.minSpeed = 30, .earlyExitRange = 2}, false);
+  mogo.set_value(false);
+  chassis.moveToPoint(-16, -0.21, 5000, {.minSpeed = 30, .earlyExitRange = 1});
+  chassis.moveToPose(-16, 50, 0, 2000, {.maxSpeed = 60});
+  while (left_dt.get_actual_velocity() > 0 && right_dt.get_actual_velocity() > 0) {
+    if(intakeOptical.get_proximity() > 100  && isRingRed(intakeOptical.get_hue())) {
+      intake.move(0);
+    }
+  }
+  chassis.turnToHeading(57.96, 500);
+  intake.move(0);
+  chassis.moveToPoint(-34.52, 44.78, 1000, {.forwards = false, .maxSpeed = 60});
+  pros::delay(600);
+  mogo.set_value(true);
+  intake.move(127);
+  chassis.moveToPose(-33.77, 68.44, 0, 2000);
+  //chassis.moveToPose(-51.87, -32.96, -178.27, 1000);
+}
+
 rd::Selector selector({
     {"Auton Skills", &AutonSkills},
     {"Red Four Stack", &fourStackRedAWP},
@@ -770,8 +817,9 @@ void autonomous() {
     //fourStackRedAWP();
     //mogoRedAWP();
     //fourStackBlueAWP();
-    AutonSkills();
+    //AutonSkills();
     //mogoRedAWP();
+    redSoloAWP();
 }
 
 void opcontrol() {
