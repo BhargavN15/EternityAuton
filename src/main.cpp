@@ -852,19 +852,20 @@ void negativeRed() {
   ladybrown.move_relative(-1400, 1000);
   pros::delay(400);
   chassis.moveToPoint(-21.31, 1, 1500, {.forwards = false, .minSpeed = 50, .earlyExitRange = 1});
-  chassis.moveToPoint(-33.61, 0.75, 800, {.forwards = false, .maxSpeed = 50}); //timeout was 2000
+  chassis.moveToPoint(-33.61, 0.75, 700, {.forwards = false, .maxSpeed = 50}); //timeout was 2000
   pros::delay(100);
   mogo.set_value(true);
 
-  chassis.turnToHeading(-130.28, 750);
+  chassis.turnToHeading(-150.28, 750);
   ladybrown.move_absolute(0, 200);
-  chassis.moveToPoint(-44, -18.86, 1500, {.minSpeed = 5, .earlyExitRange = 3}); //-48.36
+  chassis.moveToPoint(-47, -17.86, 1000/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
   pros::delay(100);
   intake.move(127);
+  chassis.turnToHeading(-125, 500, {.minSpeed = 20, .earlyExitRange = 1});
   chassis.swingToHeading(-180, lemlib::DriveSide::LEFT, 500, {.minSpeed = 20, .earlyExitRange = 1});
-  chassis.moveToPoint(-48.87, -30, 1000, {.maxSpeed = 70});
+  chassis.moveToPoint(-49.37, -31, 1000, {.maxSpeed = 70});
   pros::delay(300);
-  chassis.moveToPoint(-48.87, -37.96, 1500, {.maxSpeed = 70,.minSpeed = 5, .earlyExitRange = 1}); //-51.87
+  //chassis.moveToPoint(-48.87, -38.96, 1500, {.maxSpeed = 90,.minSpeed = 20, .earlyExitRange = 1}); //-51.87
 
   chassis.moveToPoint(-44.27, -17.12, 750, {.forwards = false, .minSpeed = 40, .earlyExitRange = 1});
   chassis.moveToPose(-34.94, -31.78, 145, 1000, {.minSpeed = 40}, false);
