@@ -739,7 +739,7 @@ chassis.moveToPoint(-14.61, 18.35, 1000); // Flipped y
 }
 
 void redSoloAWP() {
-  _isAllianceColorBlue = false;
+  /*_isAllianceColorBlue = false;
   chassis.moveToPoint(0, 10, 700);
   chassis.moveToPose(-1.51 , 10.82, 67, 1000);
   ladybrown.move_absolute(-145, 200);
@@ -762,7 +762,37 @@ void redSoloAWP() {
   chassis.moveToPoint(-49.87, -40.96, 1500, {.maxSpeed = 70,.minSpeed = 5, .earlyExitRange = 1}); //-51.87
 
   chassis.moveToPoint(-44.27, -17.12, 750, {.forwards = false, .minSpeed = 40, .earlyExitRange = 1});
+  chassis.moveToPose(-34.94, -31.78, 145, 1000, {.minSpeed = 40}, false);*/
+  
+  _isAllianceColorBlue = false;
+  chassis.moveToPoint(0, 10, 700);
+  chassis.moveToPose(-1.51 , 10.82, 67, 1000);
+  ladybrown.move_absolute(-145, 200);
+  pros::delay(200);
+  intake.move(127);
+  pros::delay(500);
+  intake.move(0);
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  chassis.moveToPoint(-21.31, 1, 1500, {.forwards = false, .minSpeed = 50, .earlyExitRange = 1});
+  chassis.moveToPoint(-33.61, 0.75, 700, {.forwards = false, .maxSpeed = 50}); //timeout was 2000
+  pros::delay(100);
+  mogo.set_value(true);
+
+  chassis.turnToHeading(-150.28, 750);
+  ladybrown.move_absolute(0, 200);
+  chassis.moveToPoint(-47, -17.86, 1000/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
+  pros::delay(100);
+  intake.move(127);
+  chassis.turnToHeading(-125, 500, {.minSpeed = 20, .earlyExitRange = 1});
+  chassis.swingToHeading(-180, lemlib::DriveSide::LEFT, 500, {.minSpeed = 20, .earlyExitRange = 1});
+  chassis.moveToPoint(-49.37, -31, 1000, {.maxSpeed = 70});
+  pros::delay(300);
+  //chassis.moveToPoint(-48.87, -38.96, 1500, {.maxSpeed = 90,.minSpeed = 20, .earlyExitRange = 1}); //-51.87
+
+  chassis.moveToPoint(-44.27, -17.12, 750, {.forwards = false, .minSpeed = 40, .earlyExitRange = 1});
   chassis.moveToPose(-34.94, -31.78, 145, 1000, {.minSpeed = 40}, false);
+
 
   chassis.moveToPose(-12.5, 4.36, 4.38, 1000, {.minSpeed = 70, .earlyExitRange = 2}, false);
   chassis.moveToPoint(-12, -0.21, 5000, {.minSpeed = 60, .earlyExitRange = 1});
@@ -790,7 +820,7 @@ void redSoloAWP() {
 }
 
 void blueSoloAWP() {
-  _isAllianceColorBlue = true;
+  /*_isAllianceColorBlue = true;
   chassis.moveToPoint(0, 10, 700);
   chassis.moveToPose(1.51 , 10.82, -67, 1000);
   ladybrown.move_absolute(-145, 200);
@@ -837,7 +867,7 @@ void blueSoloAWP() {
   intake.move(127);
   chassis.turnToHeading(500, 500, {.earlyExitRange = 2});
 
-  chassis.moveToPoint(40, 48.5, 1000, {.minSpeed = 200}, false);
+  chassis.moveToPoint(40, 48.5, 1000, {.minSpeed = 200}, false);*/
 }
 
 void negativeRed() {
@@ -985,7 +1015,7 @@ void autonomous() {
     //positiveRed();
     //positiveBlue();
     //machinaAlliance();
-    negativeRed();
+    redSoloAWP();
     //blueSoloAWP();
     //blueSoloAWP();
     
