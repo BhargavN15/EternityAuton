@@ -1,4 +1,5 @@
 #include "main.h"
+#include "pros/device.hpp"
 #include "pros/distance.hpp"
 #include "robodash/api.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
@@ -22,7 +23,7 @@
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup left_dt({-11, -12, 13}, pros::MotorGearset::blue);    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 pros::MotorGroup right_dt({20, 19, -18}, pros::MotorGearset::blue);  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-pros::Motor intake(17, pros::MotorGearset::blue);
+pros::Motor intake(17, pros::MotorGearset::green);
 pros::MotorGroup ladybrown({-15, 16});
 pros::adi::DigitalOut mogo('A');
 pros::adi::DigitalOut doinker('C');
@@ -50,15 +51,16 @@ lemlib::OdomSensors sensors(&verticalTrackingWheel,
 );
 
 lemlib::ControllerSettings lateral_controller(10, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              8, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
+                                              1, // integral gain (kI)
+                                              62, // derivative gain (kD)
+                                              2, // anti windup
+                                              0.25, // small error range, in inches
+                                              75, // small error range timeout, in milliseconds
+                                              2, // large error range, in inches
+                                              500, // large error range timeout, in milliseconds
                                               0 // maximum acceleration (slew)
 );
+
 
 // angular PID controller
 lemlib::ControllerSettings angular_controller(4.5, // proportional gain (kP)
@@ -112,8 +114,8 @@ void handleTank() {
 }
 
 void handleDriveCommands() {
-	//handleArcade();
-	handleTank();
+	handleArcade();
+	//handleTank();
 }
 
 bool intake_on = false;  
@@ -385,6 +387,7 @@ if (left) {
   }
 }
 
+
 void AutonSkills() {
   left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
   right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
@@ -393,45 +396,37 @@ void AutonSkills() {
   chassis.setPose(0,9.25,0);
   mogo.set_value(false);
   //scoring first wall stake ring
-  intake.move_velocity(600);
+  intake.move(127);
   pros::delay(500);
   //setting up for mogo
-  chassis.moveToPoint(0, 24, 700);
+  chassis.moveToPoint(0, 22, 700);
   //turning and clamping to mogo
   chassis.turnToHeading(-90,600,{},false);
-  chassis.moveToPose(24, 24, -90, 1000, {.forwards = false});
-  pros::delay(900);
+  chassis.moveToPose(22, 24, -90, 1000, {.forwards = false});
+  pros::delay(700);
   mogo.set_value(true);
   chassis.turnToHeading(0,500,{});
-  chassis.moveToPose(24, 48, 0, 500,{.minSpeed=100});
-  chassis.moveToPose(48, 96, 0,1000, {.lead=0.3,.minSpeed=100});
-  chassis.moveToPoint(60, 115,  1800, {});
-  pros::delay(1150);
+  chassis.moveToPose(25, 46, 0, 500,{.minSpeed=100});
+  chassis.turnToHeading(33,500,{});
+  chassis.moveToPoint(48, 94, 2000, {.minSpeed=100});
+  //chassis.moveToPoint(60, 115,  1800, {});
+  //pros::delay(1150);
+  pros::delay(1400);
   ladybrown.move_relative(-143, 110);
-  chassis.moveToPose(40, 72, 30,1800,{.forwards=false});
+  chassis.moveToPose(40, 72, 45,1800,{.forwards=false,.earlyExitRange=2});
+  pros::delay(1200);
+  intake.move_velocity(0);
+  ladybrown.move_absolute(-900, 110);
   chassis.turnToHeading(90,500,{},false);
-  chassis.setPose(chassis.getPose().x,wallDistance(false),chassis.getPose().theta);
-  chassis.moveToPose(72, 72, 90, 1500, {.maxSpeed=70});
-  //110 because atharvi wanted it 
-  pros::delay (1000);
-  intake.move_velocity(0);
-  ladybrown.move_relative(-1200, 200);
-  pros::delay(1000);
-  ladybrown.move_relative(1200, 200);
-  pros::delay(100);
   intake.move_velocity(600);
-  pros::delay(1000);
-  intake.move_velocity(0);
-  pros::delay(500);
-  ladybrown.move_relative(-1200, 200);
-  pros::delay(500);
-
   chassis.setPose(chassis.getPose().x,wallDistance(false),chassis.getPose().theta);
+  chassis.moveToPose(72, 72, 90, 1500, {.maxSpeed=70},false);
+  ladybrown.move_absolute(-900, 110);
   chassis.moveToPoint(48, 72, 800, {.forwards=false});
   chassis.turnToHeading(180,500);
   intake.move_velocity(600);
   ladybrown.move_absolute(0, 200);
-  chassis.moveToPoint(45, 12, 2000,{.maxSpeed=80},false);
+  chassis.moveToPoint(48, 14, 2000,{.maxSpeed=80},false);
 
   pros::delay(200);
   chassis.turnToHeading(75,500);
@@ -439,7 +434,72 @@ void AutonSkills() {
   chassis.moveToPoint(60, 24,  700);
   chassis.moveToPose(62, 10, -45, 2000, {.forwards=false},false);
   mogo.set_value(false);
+  ladybrown.move_absolute(-143, 400);
+  chassis.moveToPose(50, 120, 0, 2500, {.lead=0.4,.earlyExitRange=1});
+  chassis.turnToHeading(0,500,{},false);
+  chassis.setPose(70-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+  chassis.moveToPose(24, 132, 115, 2000, {.forwards=false,.earlyExitRange=1});
+  pros::delay(1500);
+  mogo.set_value(true);
+  chassis.turnToHeading(80,500);
+  doinker.set_value(true);
+  pros::delay(200);
+  chassis.moveToPose(53, 135, 81, 1000, {.minSpeed=80,.earlyExitRange=1},false);
+  intake.move_velocity(0);
+  chassis.turnToHeading(150, 1000,{},false);
+  doinker.set_value(false);
+  ladybrown.move_absolute(-600, 110);
+  pros::delay(200);
+  chassis.turnToHeading(225, 500,{});
+  chassis.moveToPose(62, 134, 225, 1000, {.forwards=false,.minSpeed=80,.earlyExitRange=1},false);
+  mogo.set_value(false);
+  chassis.moveToPose(48, 120, 225, 1500, {.minSpeed=80,.earlyExitRange=1});
+  chassis.turnToHeading(90, 500,{});
+  chassis.moveToPose(0, 120, 90, 3000, {.forwards=false,.maxSpeed=80,.earlyExitRange=1});
+  intake.move_velocity(-600);
+  pros::delay(1700);
+  mogo.set_value(true);
+  chassis.turnToHeading(0, 500,{},false);
+  intake.move_velocity(0);
+  chassis.setPose(72-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+  chassis.moveToPose(0, 144, 0, 1200, {.maxSpeed=50,.earlyExitRange=1},false);
+  chassis.moveToPose (0,chassis.getPose().y-7,chassis.getPose().theta,1500,{.forwards=false,.minSpeed =80});
+  pros::delay(800);
+  ladybrown.move_absolute(-1400, 200);
+  while (ladybrown.get_actual_velocity()>20) {
+    pros::delay(2);
+  }
+  chassis.moveToPose(0, 120, 0, 1000, {.forwards=false, .minSpeed =80, .earlyExitRange=1});
+  ladybrown.move_absolute(0, 400);
+  chassis.turnToHeading(135, 1000,{});
+  pros::delay(200);
+  intake.move_velocity(600);
+  chassis.moveToPose(24, 96, 135, 1500, {.maxSpeed=50,.earlyExitRange=1});
+  chassis.turnToHeading(225, 1000,{},false);
+  intake.move_velocity(0);
+  
+  chassis.moveToPose(-24, 48, 225, 2500,{.maxSpeed=90,.minSpeed=80,.earlyExitRange=2});
+  chassis.moveToPose(-48, 24, 225, 3000,{.maxSpeed=70});
+  intake.move_velocity(600);
+  chassis.turnToHeading(180, 500);
+  //chassis.setPose(-70+wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+  chassis.moveToPoint(-48, 12, 2000,{.maxSpeed=80},false);
 
+  pros::delay(200);
+  chassis.turnToHeading(-75,500);
+
+  chassis.moveToPoint(-60, 24,  700);
+  chassis.moveToPose(-62, 10, 45, 2000, {.forwards=false},false);
+  mogo.set_value(false);
+  /*
+  chassis.moveToPose(-48, 24, 45, 1000, {},false);
+  chassis.turnToHeading(-90, 500,{},false);
+  chassis.setPose(chassis.getPose().x,wallDistance(true),chassis.getPose().theta);
+  chassis.moveToPose(-24, 24, -90, 2000, {.forwards=false},false);
+  pros::delay(600);
+  mogo.set_value(true);
+
+  /*
   chassis.moveToPoint(48, 24,  700,{},false);
 
   chassis.turnToHeading(90,500);
@@ -512,9 +572,12 @@ void AutonSkills() {
   intake.move_velocity(-600);
   ladybrown.move_relative(-1200, 200);
   chassis.moveToPose(0, 72, -45, 2800,{.forwards=false,.minSpeed=90});
-
+  */
 }
 
+
+// path file name is "example.txt".
+// "." is replaced with "_" to overcome c++ limitations
 
 void initialize() {
 	pros::lcd::initialize();
@@ -537,10 +600,10 @@ void competition_initialize() {
 }
 
 void autonomous() {
-  //selector.run_auton();
   //redSoloAWP();
   AutonSkills();
   //chassis.moveToPoint(0, 72, 1000);
+  //newAuton();
 }
 
 void opcontrol() {
