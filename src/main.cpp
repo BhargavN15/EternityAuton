@@ -329,7 +329,7 @@ void handleConveyor1() {
       std::int32_t remainder = intakePosition % HOOK_CYCLE;
 
       // move conveyor to stop position
-      intake.move_absolute(intakePosition + HOOK_CYCLE - remainder + 130, 200);
+      intake.move_absolute(intakePosition + HOOK_CYCLE - remainder + 140, 200);
 
       // wait for it to reach the stop position
       while (intake.get_actual_velocity() > 0) {
@@ -963,41 +963,6 @@ void negativeBlue() {
   //ladybrown.move_absolute(-1220, 200);
 }
 
-void positiveRed() {
-  _isAllianceColorBlue = false;
-  chassis.moveToPoint(0, -20, 1000, {.forwards = false, .minSpeed = 60, .earlyExitRange = 1});
-  chassis.moveToPoint(0, -30, 1000, {.forwards = false, .maxSpeed = 40});
-  pros::delay(300);
-  mogo.set_value(true);
-  intake.move(127);
-  chassis.turnToHeading(-90, 500);
-  chassis.moveToPoint(-25, -30, 1000);
-  pros::delay(200);
-  chassis.moveToPoint(0, -40, 2000, {.minSpeed = 600});
-  pros::delay(700);
-  ladybrown.move_absolute(-1220, 200);
-}
-
-void positiveBlue() {
-  _isAllianceColorBlue = true;
-  chassis.moveToPoint(0, -20, 1000, {.forwards = false, .minSpeed = 60, .earlyExitRange = 1});
-  chassis.moveToPoint(0, -30, 1000, {.forwards = false, .maxSpeed = 40});
-  pros::delay(300);
-  mogo.set_value(true);
-  intake.move(127);
-  chassis.turnToHeading(90, 500);
-  chassis.moveToPoint(25, -30, 1000);
-  pros::delay(200);
-  chassis.moveToPoint(0, -40, 2000, {.minSpeed = 600});
-  pros::delay(700);
-  ladybrown.move_absolute(-1220, 200);
-}
-
-void machinaAlliance() {
-  pros::delay(10000);
-  chassis.moveToPoint(0, -20, 1000, {.forwards = false});
-}
-
 rd::Selector selector({
     {"Auton Skills", &AutonSkills},
     {"Red Four Stack", &fourStackRedAWP},
@@ -1007,7 +972,7 @@ rd::Selector selector({
 });
 
 void newRedSoloAWP() {
-    _isAllianceColorBlue = false;
+  _isAllianceColorBlue = false;
   chassis.moveToPoint(0, 10, 700);
 
   ladybrown.move_absolute(-145, 200);
@@ -1188,7 +1153,9 @@ void simpleBlueAwp() {
   intake.move(0);
 }
 
-void negativeRingRush() {
+void posRedRingRush() {
+  _isAllianceColorBlue = false;
+
   chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
   chassis.swingToHeading(-36.43, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 20, .earlyExitRange = 30});
   chassis.moveToPose(11.24, -35.53, -35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
@@ -1212,7 +1179,8 @@ void negativeRingRush() {
   //chassis.swingToHeading(130, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 50, .earlyExitRange = 10});
   intake.move_relative(-200, 200);
   chassis.moveToPoint(2.5, -19.11, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
-  chassis.swingToHeading(180, lemlib::DriveSide::LEFT, 700, {.minSpeed = 30, .earlyExitRange = 20}, false);
+  chassis.swingToHeading(180, lemlib::DriveSide::LEFT, 700, {.minSpeed = 30, .earlyExitRange = 20});
+  pros::delay(100);
   leftDoinker.set_value(false);
   rightDoinker.set_value(false);
   pros::delay(50);
@@ -1221,12 +1189,245 @@ void negativeRingRush() {
   chassis.moveToPose(-16.20, -31.58, 200, 2000, {.minSpeed = 60});
   chassis.turnToHeading(98.72, 700, {.minSpeed = 20, .earlyExitRange = 40});
   chassis.moveToPoint(11.31, -32.00, 1000);
-  chassis.turnToHeading(-180, 700, {.minSpeed = 20, .earlyExitRange = 30});
-  chassis.moveToPose(-4.48, 4.67, -72.92, 1500,  {.minSpeed = 60, .earlyExitRange = 3});
-  chassis.moveToPose(-27.28, 6.68, -68.82, 1500, {.minSpeed = 60});
+  chassis.turnToHeading(-60, 700, {.minSpeed = 20, .earlyExitRange = 30});
+  //chassis.moveToPose(-4.48, 4.67, -72.92, 1500,  {.minSpeed = 60, .earlyExitRange = 3});
+  chassis.moveToPose(-27.05, 7.66, -60.95, 2000, {.minSpeed = 70}, false);
+  chassis.moveToPoint(-35, 10, 1000);
+  //chassis.turnToHeading(40, 750, {}, false);
+  //pros::delay(250);
+  //mogo.set_value(false);
+  //pros::delay(100);
+  chassis.turnToHeading(180, 750, {.minSpeed=60});
+  //chassis.moveToPoint(-27, -8, 1000, {.forwards = false, .minSpeed = 60});
+  chassis.moveToPoint(-30, -35, 1000, {.minSpeed = 60});
+  pros::delay(500);
+  mogo.set_value(false);
+  chassis.turnToHeading(0, 500);
+  //pros::delay(100);
+  //chassis.moveToPoint(-19.49, 3.70, 1000, {.forwards = false, .minSpeed = 60,.earlyExitRange = 3});
+  //rightDoinker.set_value(true);
+}
+
+void posBlueRingRush() {
+  _isAllianceColorBlue = true;
+
+  chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
+  chassis.swingToHeading(36.43, lemlib::DriveSide::LEFT, 700, {.minSpeed = 20, .earlyExitRange = 30});
+  chassis.moveToPose(-11.24, -35.53, 35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+
+  pros::delay(600);
+  mogo.set_value(true);
   pros::delay(100);
-  chassis.moveToPoint(-19.49, 3.70, 1000, {.forwards = false, .minSpeed = 60,.earlyExitRange = 3});
+
+  intake.move_relative(500, 200);
+
+  chassis.turnToHeading(-135, 750, {.minSpeed = 20, .earlyExitRange = 25});
+  chassis.moveToPose(-21.22, -44.43, -135, 1000, {}, false);
+  leftDoinker.set_value(true);
+  pros::delay(300);
+
+  chassis.swingToHeading(-125, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 50, .earlyExitRange = 10});
+
+  chassis.turnToHeading(-152, 500, {.minSpeed = 50, .earlyExitRange = 5});
+  pros::delay(50);
+  intake.move_relative(350, 200);
+  chassis.moveToPoint(-21.92, -47.18, 1000, {.maxSpeed = 80}, false);
   rightDoinker.set_value(true);
+  pros::delay(400);
+  //chassis.swingToHeading(130, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 50, .earlyExitRange = 10});
+  intake.move_relative(-200, 200);
+  chassis.moveToPoint(-2.5, -19.11, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
+  chassis.swingToHeading(-180, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 30, .earlyExitRange = 20});
+  pros::delay(200);
+  rightDoinker.set_value(false);
+  leftDoinker.set_value(false);
+  pros::delay(50);
+  chassis.swingToHeading(-225, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 20, .earlyExitRange = 20});
+  intake.move(127);
+  chassis.moveToPose(16.20, -31.58, -200, 2000, {.minSpeed = 60});
+  chassis.turnToHeading(-98.72, 700, {.minSpeed = 20, .earlyExitRange = 40});
+  chassis.moveToPoint(-11.31, -32.00, 1000);
+  chassis.turnToHeading(60, 700, {.minSpeed = 20, .earlyExitRange = 30});
+  //chassis.moveToPose(-4.48, 4.67, -72.92, 1500,  {.minSpeed = 60, .earlyExitRange = 3});
+  chassis.moveToPose(27.05, 7.66, 60.95, 2000, {.minSpeed = 70}, false);
+  chassis.moveToPoint(35, 10, 1000, {.minSpeed = 100});
+  //chassis.turnToHeading(40, 750, {}, false);
+  //pros::delay(250);
+  //mogo.set_value(false);
+  //pros::delay(100);
+  chassis.turnToHeading(-180, 750, {.minSpeed=60});
+  //chassis.moveToPoint(-27, -8, 1000, {.forwards = false, .minSpeed = 60});
+  chassis.moveToPoint(30, -35, 1000, {.minSpeed = 60});
+  pros::delay(500);
+  mogo.set_value(false);
+  chassis.turnToHeading(0, 500);
+  //pros::delay(100);
+  //chassis.moveToPoint(-19.49, 3.70, 1000, {.forwards = false, .minSpeed = 60,.earlyExitRange = 3});
+  //rightDoinker.set_value(true);
+}
+
+void negRedQuals(){
+  _isAllianceColorBlue = false;
+  chassis.moveToPoint(0, 10, 700);
+
+  ladybrown.move_absolute(-145, 200);
+  pros::delay(200);
+  intake.move(127);
+
+  chassis.moveToPose(-1.51 , 10.82, 67, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  chassis.moveToPose(-34.91, -7.91, 59.66, 1500, {.forwards = false,.maxSpeed = 80/*, .maxSpeed = 90*/});
+  pros::delay(1100); //750
+  intake.move(127);
+  mogo.set_value(true);
+
+  chassis.turnToHeading(-160.28, 750);
+  ladybrown.move_absolute(0, 200);
+  chassis.moveToPoint(-47, -19.86, 900/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
+  pros::delay(100);
+  intake.move(127);
+
+  chassis.turnToHeading(-135, 500, {.minSpeed = 70, .earlyExitRange = 5});
+  chassis.swingToHeading(-175, lemlib::DriveSide::LEFT, 500, {.minSpeed = 20, .earlyExitRange = 1});
+
+  chassis.moveToPoint(-49.37, -30, 1000 ,{.minSpeed = 100});
+  //chassis.swingToHeading(170, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 70, .earlyExitRange = 1});
+
+  chassis.swingToHeading(145, lemlib::DriveSide::LEFT, 700, {.minSpeed = 127, .earlyExitRange = 10});
+  chassis.turnToHeading(52.56, 600, {.minSpeed = 70, .earlyExitRange = 45});
+
+  chassis.moveToPose(-33.48, -22.96, 52.56, 1000, {.minSpeed = 120, .earlyExitRange = 3});
+
+  chassis.turnToHeading(135, 750);
+  chassis.moveToPose(-0.91, -40.74, 125, 1000, {.minSpeed = 60}, false);
+  //chassis.moveToPoint(-20, -45, 1000, {.minSpeed = 100});
+  right_dt.move(80);
+  left_dt.move(60);
+  pros::delay(1500);
+  left_dt.move(0);
+  right_dt.move(0);
+  chassis.moveToPoint(-1.91, -38.74, 1000, {.forwards = false});
+  chassis.turnToHeading(317, 1000, {}, false);
+  ladybrown.move_absolute(-800, 200);
+  //chassis.moveToPoint(-34.87, -1.66, 2000, {.minSpeed = 600});
+  left_dt.move(80);
+  right_dt.move(80);
+  pros::delay(900);
+  left_dt.move(0);
+  right_dt.move(0);
+  ladybrown.move_absolute(-1000, 200);
+}
+
+void negRedElims(){
+  _isAllianceColorBlue = false;
+  chassis.moveToPoint(0, 10, 700);
+
+  ladybrown.move_absolute(-145, 200);
+  pros::delay(200);
+  intake.move(127);
+
+  chassis.moveToPose(-1.51 , 10.82, 67, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  chassis.moveToPose(-34.91, -7.91, 59.66, 1500, {.forwards = false,.maxSpeed = 80/*, .maxSpeed = 90*/});
+  pros::delay(1100); //750
+  intake.move(127);
+  mogo.set_value(true);
+
+  chassis.turnToHeading(-160.28, 750);
+  ladybrown.move_absolute(0, 200);
+  chassis.moveToPoint(-47, -19.86, 900/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
+  pros::delay(100);
+  intake.move(127);
+
+  chassis.turnToHeading(-135, 500, {.minSpeed = 70, .earlyExitRange = 5});
+  chassis.swingToHeading(-175, lemlib::DriveSide::LEFT, 500, {.minSpeed = 20, .earlyExitRange = 1});
+
+  chassis.moveToPoint(-49.37, -30, 1000 ,{.minSpeed = 100});
+  //chassis.swingToHeading(170, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 70, .earlyExitRange = 1});
+
+  chassis.swingToHeading(145, lemlib::DriveSide::LEFT, 700, {.minSpeed = 127, .earlyExitRange = 10});
+  chassis.turnToHeading(45, 600, {.minSpeed = 70, .earlyExitRange = 45});
+
+  chassis.moveToPose(-33.48, -22.96, 45, 1000, {.minSpeed = 120, .earlyExitRange = 3});
+
+  chassis.turnToHeading(135, 750);
+  chassis.moveToPose(-0.91, -40.74, 125, 1000, {.minSpeed = 60}, false);
+  //chassis.moveToPoint(-20, -45, 1000, {.minSpeed = 100});
+  right_dt.move(80);
+  left_dt.move(60);
+  pros::delay(1500);
+  left_dt.move(0);
+  right_dt.move(0);
+  chassis.moveToPoint(-1.91, -38.74, 1000, {.forwards = false});
+  chassis.turnToHeading(317, 1000, {}, false);
+  
+  chassis.moveToPoint(-10, 20, 3000);
+}
+
+void posRed() {
+  //sets color to red
+  _isAllianceColorBlue = false;
+  //moves forward to the correct position for mogo clamp
+  chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
+  //swing to the correct angle
+  chassis.swingToHeading(-36.43, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 20, .earlyExitRange = 30});
+  //moves to the mogo 
+  chassis.moveToPose(11.24, -35.53, -35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+  pros::delay(600);
+  //clamps mogo                                                                                                         
+  mogo.set_value(true);
+  pros::delay(100);
+  //intake.move_relative(500, 200);
+  //turns intake on to score on preload
+  intake.move(127);
+  //moves to face ring
+  chassis.turnToHeading(-90, 500);
+  //moves to pick up ring
+  chassis.moveToPoint(-20, -30, 1000);
+  pros::delay(200);
+  //turns to face ladder
+  chassis.turnToHeading(-180, 500);
+  //moves to close to the ladder
+  chassis.moveToPoint(8.5, -30, 2000);
+  //turns to face ladder
+  chassis.turnToHeading(-230, 500);
+  pros::delay(700);
+  //turns ladybrown to hit ladder
+  ladybrown.move_absolute(-1100, 200);
+  //ends at 8 seconds
+}
+//function for positive blue, clamps a mogo, picks up a ring, and touches ladder
+void posBlue() {
+  _isAllianceColorBlue = true;
+  chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
+  chassis.swingToHeading(36.43, lemlib::DriveSide::LEFT, 700, {.minSpeed = 20, .earlyExitRange = 30});
+  chassis.moveToPose(-11.24, -35.53, 35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
+  pros::delay(600);
+  mogo.set_value(true);
+  pros::delay(100);
+  //intake.move_relative(500, 200);
+  intake.move(127);
+  chassis.turnToHeading(90, 500);
+  chassis.moveToPoint(20, -30, 1000);
+  pros::delay(200);
+  chassis.turnToHeading(180, 500);
+  chassis.moveToPoint(-8.5, -30, 2000);
+  chassis.turnToHeading(230, 500);
+  pros::delay(700);
+  ladybrown.move_absolute(-1100, 200);
+}
+//litearly just goes forward cause lwk machina a bum ahh team like who even are you (JK ILY SO MUCH PARTHIV)
+void machinaAlliance() {
+  pros::delay(10000);
+  chassis.moveToPoint(0, -20, 1000, {.forwards = false});
 }
 
 void initialize() {
@@ -1268,8 +1469,8 @@ void autonomous() {
     ///chassis.moveToPose(0, 24, 0, 10000);
     //newRedSoloAWP();
     //chassis.turnToHeading(45, 100000);
-    negativeRingRush();
-
+    negRedElims();
+    //simpleBlueAwp();
 }
 
 void opcontrol() {
