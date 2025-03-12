@@ -24,7 +24,7 @@
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup left_dt({-11, -12, 13}, pros::MotorGearset::blue);    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 pros::MotorGroup right_dt({20, 19, -18}, pros::MotorGearset::blue);  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-pros::Motor intake(17, pros::MotorGearset::green);
+pros::Motor intake(17, pros::MotorGearset::blue);
 pros::MotorGroup ladybrown({-15, 16});
 pros::adi::DigitalOut mogo('A');
 pros::adi::DigitalOut doinker('C');
@@ -400,58 +400,58 @@ void AutonSkills() {
   intake.move(127);
   pros::delay(500);
   //setting up for mogo
-  //chassis.moveToPoint(0, 22, 700);
-
   chassis.moveToPoint(0, 12, 500,{.minSpeed=80});
   //turning and clamping to mogo
-  //chassis.turnToHeading(-90,600,{},false);
-  chassis.turnToHeading(-100,600,{},false);
-  //chassis.moveToPose(22, 24, -90, 1000, {.forwards = false});
+  chassis.turnToHeading(-110,600,{},false);
   chassis.moveToPoint(22, 24, 1000,{.forwards=false});
-  //pros::delay(700);
   pros::delay(700);
   mogo.set_value(true);
+    //collecting 1st ring
   chassis.turnToHeading(0,500,{});
   chassis.moveToPoint(25, 46,  500,{.minSpeed=100,.earlyExitRange=7});
+  //collecting 2nd ring
   chassis.turnToHeading(30, 500,{.earlyExitRange=7});
   chassis.moveToPoint(48, 96, 1000,{.minSpeed=100});
-  //chassis.moveToPose(48, 96, 20,2000, {.minSpeed=100});
-  //chassis.moveToPoint(60, 115,  1800, {});
-  //pros::delay(1150);
-  pros::delay(1400);
+  //setting up for wall stake
+  pros::delay(1200);
   ladybrown.move_relative(-143, 110);
   pros::delay(200);
   chassis.moveToPose(40, 72, 45,1800,{.forwards=false,.lead=0.2,.minSpeed=80,.earlyExitRange=1});
   pros::delay(1000);
   intake.move_velocity(0);
+  //raising ladybrown for faster wall stake
   ladybrown.move_absolute(-900, 110);
   chassis.turnToHeading(90,500,{},false);
   intake.move_velocity(600);
+  //resetting position with distance sensor
   chassis.setPose(chassis.getPose().x,wallDistance(false),chassis.getPose().theta);
+  //scoring on wall stake
   chassis.moveToPose(72, 72, 90, 1500, {.maxSpeed=80},false);
   ladybrown.move_absolute(-900, 110);
+  //collecting rings 3,4 and 5
   chassis.moveToPoint(48, 72, 800, {.forwards=false,.minSpeed=100,.earlyExitRange=3});
-  //chassis.turnToHeading(180,500);
   intake.move_velocity(600);
   ladybrown.move_absolute(0, 200);
   chassis.moveToPose(46, 15, 180, 2500,{.maxSpeed=80},false);
   //collecting 6th ring
-  //pros::delay(200);
-  chassis.turnToHeading(75,500);
+  chassis.turnToHeading(50,500);
   chassis.moveToPoint(60, 24,  700);
   //placing mogo into corner
   chassis.turnToHeading(-11,500);
   chassis.moveToPoint(60, 15, 1000, {.forwards=false,.minSpeed=100},false);
   mogo.set_value(false);
 
-
+  //collecting ring for AWS
   chassis.moveToPose(47, 120, 0, 2500, {.lead=0.4,.earlyExitRange=3});
   ladybrown.move_absolute(-143, 400);
   chassis.turnToHeading(0,500,{},false);
+  //resetting position with distance sensor
   chassis.setPose(70-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+  //clamping onto 2nd mogo
   chassis.moveToPose(24, 132, 115, 2000, {.forwards=false,.earlyExitRange=2});
   pros::delay(1500);
   mogo.set_value(true);
+  //clearing corner to place mogo 
   chassis.turnToHeading(80,500);
   doinker.set_value(true);
   pros::delay(100);
@@ -460,18 +460,22 @@ void AutonSkills() {
   chassis.turnToHeading(150, 1000,{},false);
   doinker.set_value(false);
   ladybrown.move_absolute(-600, 110);
-  chassis.turnToHeading(225, 500,{});
-  //chassis.moveToPose(62, 134, 225, 1000, {.forwards=false,.minSpeed=100,.earlyExitRange=1},false);
+  chassis.turnToHeading(225, 500,{}); 
+  //placing mogo in corner
   chassis.moveToPoint(62, 134, 700, {.forwards=false,.minSpeed=100,.earlyExitRange=3},false);
   mogo.set_value(false);
+  //setting up for 3rd mogo
   chassis.moveToPose(48, 120, 225, 1500, {.minSpeed=80,.earlyExitRange=1});
   chassis.turnToHeading(90, 500,{});
   chassis.moveToPose(0, 120, 90, 1800, {.forwards=false,.maxSpeed=90,.earlyExitRange=3});
   intake.move_velocity(-600);
+  //clamping onto 3rd mogo
   pros::delay(1350);
   mogo.set_value(true);
+  //scoring on AWS
   chassis.turnToHeading(0, 500,{},false);
   intake.move_velocity(0);
+  //resetting position with distance sensor
   chassis.setPose(72-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
   chassis.moveToPose(0, 144, 0, 1200, {.maxSpeed=50,.earlyExitRange=1},false);
 
@@ -479,41 +483,124 @@ void AutonSkills() {
   chassis.moveToPose (0,chassis.getPose().y-7,chassis.getPose().theta,1500,{.forwards=false,.minSpeed =80});
   pros::delay(800);
   ladybrown.move_absolute(-1400, 200);
+  //delay so robot doesn't move when the LB is
   while (ladybrown.get_actual_velocity()>20) {
     pros::delay(2);
   }
   
+  //collecting 1st ring
   chassis.moveToPose(0, 120, 0, 1000, {.forwards=false, .minSpeed=100, .earlyExitRange=3});
   ladybrown.move_absolute(0, 400);
-  /*
   chassis.turnToHeading(135, 1000,{});
   intake.move_velocity(600);
-  chassis.moveToPose(24, 96, 135, 1500, {.maxSpeed=60,.earlyExitRange=1});
-  chassis.turnToHeading(225, 1000,{},false);
+  chassis.moveToPose(24, 96, 135, 1500, {.maxSpeed=70});
+  //setting up for going under ladder
+  chassis.turnToHeading(225, 1000,{});
+  //going under ladder and collecting 2nd, 3rd and 4th rings
+  chassis.moveToPose(-24, 48, 225, 2500,{.maxSpeed=80,.minSpeed=70,.earlyExitRange=3});
   intake.move_velocity(0);
-  
-  chassis.moveToPose(-24, 48, 225, 2500,{.maxSpeed=90,.minSpeed=85,.earlyExitRange=2});
   pros::delay(1500);
   intake.move_velocity(600);
-  chassis.moveToPose(-48, 24, 225, 3000,{.earlyExitRange=1});
+  chassis.moveToPose(-48, 24, 225, 1500,{.earlyExitRange=3});
+  //collecting 5th ring
+  chassis.turnToHeading(180, 500,{},false);
+  //resetting position with distance sensor
+  chassis.setPose(-72+wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+  chassis.moveToPoint(-48, 18, 2000,{.minSpeed=70,.earlyExitRange=5});
+  //collecting 6th ring
+  chassis.turnToHeading(-55,500);
+  chassis.moveToPoint(-60, 24,  700);
+  //placing mogo into corner
+  chassis.turnToHeading(11,500);
+  chassis.moveToPoint(-60, 16, 1500, {.forwards=false,.minSpeed=100,.earlyExitRange=1},false);
+  mogo.set_value(false);
+
+//collecting ring for WS
+  ladybrown.move_absolute(-143, 400);
+  chassis.moveToPoint(-48, 48, 2000,{.minSpeed=100});
+  chassis.turnToHeading(-30,500);
+//clamping 4th mogo
+chassis.moveToPoint(-24,24,3500,{.forwards=false,.minSpeed=60,.earlyExitRange=1});
+  pros::delay(1000);
+  mogo.set_value(true);
+  pros::delay(200);
+  intake.move_velocity(0);
+//setting up for WS
+  chassis.moveToPoint(-46, 72, 2000,{.maxSpeed=80,.earlyExitRange=4});
+  ladybrown.move_absolute(-900, 100);
+  chassis.turnToHeading(-90, 700,{},false);
+  intake.move_velocity(600);
+  //resetting postion using distance sensors
+  chassis.setPose(chassis.getPose().x,wallDistance(true),chassis.getPose().theta);
+  //scoring on WS
+  chassis.moveToPose(-72, 72, 90, 1500, {.maxSpeed=80},false);
+  ladybrown.move_absolute(-900, 110);
+  //setting up for 2nd, 3rd and 4th rings
+  pros::delay(200);
+  intake.move_velocity(600);
+  ladybrown.move_absolute(0, 200);
+  chassis.moveToPoint(-48,72,  2000, {.forwards=false,.earlyExitRange=3},false);
+  chassis.turnToHeading(0,1000);
+  //collecting 2nd ring
+  chassis.moveToPose(-48, 96, 0, 2000, {.minSpeed=100,.earlyExitRange=1},false);
+  //resetting position using distance sensor
+  chassis.setPose(-72+wallDistance(true),chassis.getPose().y,chassis.getPose().theta);
+  pros::delay(200);
+  //collecting 3rd ring
+  chassis.turnToHeading(90, 700,{},false);
+  //resetting position using distance sensor
+  chassis.setPose(chassis.getPose().x,144-wallDistance(true),chassis.getPose().theta);
+  chassis.moveToPose(-24, 96, 90, 1500, {},false);
+  //collecting 4th and 5th rings
+  chassis.turnToHeading(-45, 700,{});
+  chassis.moveToPose(-48, 132, 0, 2000, {.lead=0.4,.minSpeed=80,.earlyExitRange=5});
+  //collecting 6th ring
+  chassis.moveToPose(-44, 120, -20, 1500, {.forwards=false,.minSpeed=100,.earlyExitRange=3});
+  chassis.turnToHeading(-90, 700,{.earlyExitRange=5});
+  chassis.moveToPose(-60,120, -90, 500, {.minSpeed=100,.earlyExitRange=3});
+  //putting mogo into corner
+  chassis.moveToPose(-72,144,135,1500,{.forwards=false});
+  //hanging
+  chassis.moveToPose(-24,96,135,1000);
+  chassis.turnToHeading(315,1000);
+  chassis.moveToPose(0,72,315,1000,{.forwards=false});
+}
+
+void secondPart() {
+  chassis.setPose(0,120,0);
+  mogo.set_value(true);
+  pros::delay(200);
+
+
+  chassis.turnToHeading(135, 1000,{});
+  intake.move_velocity(600);
+  chassis.moveToPose(24, 96, 135, 1500, {.maxSpeed=70});
+  chassis.turnToHeading(225, 1000,{});
+  chassis.moveToPose(-24, 48, 225, 2500,{.maxSpeed=80,.minSpeed=70,.earlyExitRange=3});
+  intake.move_velocity(0);
+  pros::delay(1500);
+  intake.move_velocity(600);
+  chassis.moveToPose(-48, 24, 225, 1500,{.earlyExitRange=3});
   chassis.turnToHeading(180, 500,{},false);
   chassis.setPose(-72+wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
-  chassis.moveToPoint(-48, 14, 2000,{.maxSpeed=80,.earlyExitRange=1},false);
-  pros::delay(200);
-  chassis.turnToHeading(-75,500);
+  chassis.moveToPoint(-48, 18, 2000,{.minSpeed=70,.earlyExitRange=5});
+  chassis.turnToHeading(-55,500);
 
   chassis.moveToPoint(-60, 24,  700);
   chassis.turnToHeading(11,500);
   chassis.moveToPoint(-60, 16, 1500, {.forwards=false,.minSpeed=100,.earlyExitRange=1},false);
   mogo.set_value(false);
+  
   ladybrown.move_absolute(-143, 400);
   chassis.moveToPoint(-48, 48, 2000,{.minSpeed=100});
-  chassis.turnToHeading(-20,500);
-  chassis.moveToPose(-24, 24,-25, 2500,{.forwards=false,.minSpeed=70,.earlyExitRange=2});
-  pros::delay(1200);
+  chassis.turnToHeading(-30,500);
+//chassis.moveToPose(-24, 24,-25, 3500,{.forwards=false,.minSpeed=60,.earlyExitRange=1});
+chassis.moveToPoint(-24,24,3500,{.forwards=false,.minSpeed=60,.earlyExitRange=1});
+  pros::delay(1000);
   mogo.set_value(true);
+  pros::delay(200);
   intake.move_velocity(0);
-  chassis.moveToPoint(-46, 72, 2000,{.maxSpeed=80,.earlyExitRange=5});
+  chassis.moveToPoint(-46, 72, 2000,{.maxSpeed=80,.earlyExitRange=4});
   ladybrown.move_absolute(-900, 100);
   chassis.turnToHeading(-90, 700,{},false);
   intake.move_velocity(600);
@@ -522,11 +609,12 @@ void AutonSkills() {
   chassis.moveToPose(-72, 72, 90, 1500, {.maxSpeed=80},false);
   ladybrown.move_absolute(-900, 110);
 
-  mogo.set_value(true);
   pros::delay(200);
   intake.move_velocity(600);
   ladybrown.move_absolute(0, 200);
-  chassis.turnToHeading(0, 700,{});
+  chassis.moveToPoint(-48,72,  2000, {.forwards=false,.earlyExitRange=3},false);
+  chassis.turnToHeading(0,1000);
+
   chassis.moveToPose(-48, 96, 0, 2000, {.minSpeed=100,.earlyExitRange=1},false);
   chassis.setPose(-72+wallDistance(true),chassis.getPose().y,chassis.getPose().theta);
   pros::delay(200);
@@ -537,7 +625,7 @@ void AutonSkills() {
   //chassis.moveToPose(-48, 120, -45, 1500, {.minSpeed=100,.earlyExitRange=7});
   //chassis.turnToHeading(0, 700,{.earlyExitRange=10});
   //chassis.moveToPose(-48, chassis.getPose().y+12, 0, 2000, {.minSpeed=100,.earlyExitRange=1});
-  chassis.moveToPose(-48, 132, 0, 4000, {.lead=0.4,.minSpeed=80,.earlyExitRange=3});
+  chassis.moveToPose(-48, 132, 0, 2000, {.lead=0.4,.minSpeed=80,.earlyExitRange=5});
   
   //chassis.moveToPose(-48, 120, -45, 1500, {.minSpeed=100,.earlyExitRange=5});
   //pros::delay(200);
@@ -546,11 +634,12 @@ void AutonSkills() {
   //chassis.moveToPose(-48, 120, -45, 1500, {.forwards=false,.minSpeed=70},false);
   chassis.moveToPose(-44, 120, -20, 1500, {.forwards=false,.minSpeed=100,.earlyExitRange=3});
   chassis.turnToHeading(-90, 700,{.earlyExitRange=5});
-  chassis.moveToPose(chassis.getPose().x-6, 120, -90, 1500, {.minSpeed=100,.earlyExitRange=3});
-  chassis.moveToPose(-58, 96, -20, 1500, {.forwards=false,.minSpeed=70,.earlyExitRange=1},false);
+  chassis.moveToPose(-60,120, -90, 500, {.minSpeed=100,.earlyExitRange=3});
+//chassis.moveToPose(-58, 96, -20, 1500, {.forwards=false,.minSpeed=70,.earlyExitRange=1},false);
   //chassis.turnToHeading(-20, 700,{},false);
-  intake.move_velocity(0);
 
+  chassis.moveToPose(-72,144,135,1500,{.forwards=false});
+  /*
   doinker.set_value(true);
   chassis.moveToPose(-62, 127, -11, 2000, {.minSpeed=100,.earlyExitRange=1});
   chassis.turnToHeading(90, 700,{},false);
@@ -562,16 +651,13 @@ void AutonSkills() {
   left_dt.move(0);
   right_dt.move(0);
   mogo.set_value(false);
+  /*
   ladybrown.move_absolute(-1500, 600);
   chassis.moveToPose(-24, 96, 135, 2000, {.minSpeed=70,.earlyExitRange=4});
   chassis.turnToHeading(-45, 700,{.earlyExitRange=5});
   chassis.moveToPose(0, 72, -45, 1000, {.forwards=false,.minSpeed=100,.earlyExitRange=1});
   ladybrown.move_absolute(0, 600);
-  //chassis.turnToHeading(-165, 700,{},false);
-  */
-}
-
-void secondPart() {
+  /*
   chassis.setPose(-48, 72, -90);
   mogo.set_value(true);
   pros::delay(200);
@@ -656,11 +742,11 @@ void competition_initialize() {
 
 void autonomous() {
   //redSoloAWP();
-  AutonSkills();
+AutonSkills();
   //AWStesting();
-  //secondPart();
+ //econdPart();
   //chassis.moveToPoint(0, 72, 1000);
-  //newAuton();
+  //newAuto();
 }
 
 void opcontrol() {
