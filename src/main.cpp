@@ -1372,6 +1372,122 @@ void negRedElims(){
   chassis.moveToPoint(-10, 20, 3000);
 }
 
+void negBlueElims () {
+  _isAllianceColorBlue = true;
+  //moves towards aws
+  chassis.moveToPoint(0, 8.75, 700);
+  //primes ladybrown
+  ladybrown.move_absolute(-145, 200);
+  pros::delay(200);
+  // loads preload into ladybrown
+  intake.move(127);
+  //moves to a specific angel and point getting ready to score on aws
+  chassis.moveToPose(1.51 , 10.82, -67, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  //scores aws
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  //goes to mogo
+  chassis.moveToPose(34.91, -7.91, -60, 1500, {.forwards = false,.maxSpeed = 80/*, .maxSpeed = 90*/});
+  pros::delay(1100); //750
+  //spins intake
+  intake.move(127);
+  //clamps mogo
+  mogo.set_value(true);
+  //turns towards ring stack
+  chassis.turnToHeading(160.28, 750);
+  //resets ladybrown
+  ladybrown.move_absolute(0, 200);
+  //moves to ring stack
+  chassis.moveToPoint(47, -19.86, 900/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
+  pros::delay(100);
+  intake.move(127);
+  //turns towards rings at a sharper agnle
+  chassis.turnToHeading(135, 500 , {.minSpeed = 70, .earlyExitRange = 5});
+  //swerws and picks up middle rings
+  chassis.swingToHeading(175, lemlib::DriveSide::RIGHT, 500 /*, {.minSpeed = 20, .earlyExitRange = 1}*/);
+  //moves forward pick up for rings 
+  chassis.moveToPoint(47.75, -30, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  //chassis.swingToHeading(170, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 70, .earlyExitRange = 1});
+  
+  chassis.swingToHeading(-145, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 127, .earlyExitRange = 10});
+  chassis.moveToPose(48,-40,-57.61,1000);
+  intake.move(127);
+  chassis.moveToPoint(26,-26,1000, {.minSpeed = 80});
+  chassis.turnToHeading(-135,750);
+  //chassis.moveToPose(-3.7,-43,-129, 2000);
+  chassis.moveToPose(-4,-44.5, -135, 1000, {.minSpeed = 70});
+  chassis.moveToPoint(-6,-46.5, 1000, {.minSpeed = 80});
+  pros::delay(2000);
+  intake.move(0);
+  chassis.moveToPose(5, 18, 0, 5000, {.minSpeed=80});
+  
+}
+
+void negBlueQuals () {
+  _isAllianceColorBlue = true;
+  //moves towards aws
+  chassis.moveToPoint(0, 8.75, 700);
+  //primes ladybrown
+  ladybrown.move_absolute(-145, 200);
+  pros::delay(200);
+  // loads preload into ladybrown
+  intake.move(127);
+  //moves to a specific angel and point getting ready to score on aws
+  chassis.moveToPose(1.51 , 10.82, -67, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  //scores aws
+  ladybrown.move_relative(-1400, 1000);
+  pros::delay(400);
+  //goes to mogo
+  chassis.moveToPose(34.91, -7.91, -60, 1500, {.forwards = false,.maxSpeed = 80/*, .maxSpeed = 90*/});
+  pros::delay(1100); //750
+  //spins intake
+  intake.move(127);
+  //clamps mogo
+  mogo.set_value(true);
+  //turns towards ring stack
+  chassis.turnToHeading(160.28, 750);
+  //resets ladybrown
+  ladybrown.move_absolute(0, 200);
+  //moves to ring stack
+  chassis.moveToPoint(47, -19.86, 900/*, {.minSpeed = 5, .earlyExitRange = 3}*/); //-48.36
+  pros::delay(100);
+  intake.move(127);
+  //turns towards rings at a sharper agnle
+  chassis.turnToHeading(135, 500 , {.minSpeed = 70, .earlyExitRange = 5});
+  //swerws and picks up middle rings
+  chassis.swingToHeading(175, lemlib::DriveSide::RIGHT, 500 /*, {.minSpeed = 20, .earlyExitRange = 1}*/);
+  //moves forward pick up for rings 
+  chassis.moveToPoint(47.75, -30, 1000);
+
+  pros::delay(500);
+  intake.move(0);
+  //chassis.swingToHeading(170, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 70, .earlyExitRange = 1});
+  
+  chassis.swingToHeading(-145, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 127, .earlyExitRange = 10});
+  chassis.moveToPose(48,-40,-57.61,1000);
+  intake.move(127);
+  chassis.moveToPoint(26,-26,1000, {.minSpeed = 80});
+  chassis.turnToHeading(-135,750);
+  //chassis.moveToPose(-3.7,-43,-129, 2000);
+  chassis.moveToPose(-4,-44.5, -135, 1000, {.minSpeed = 70});
+  chassis.moveToPoint(-6,-46.5, 1000, {.minSpeed = 80});
+  pros::delay(1500);
+  chassis.moveToPose(37, 5, 45, 5000, {.minSpeed=80});
+  ladybrown.move_absolute(-1000, 200);
+  //intake.move(0);
+
+
+}
+
 void posRed() {
   //sets color to red
   _isAllianceColorBlue = false;
@@ -1469,8 +1585,10 @@ void autonomous() {
     ///chassis.moveToPose(0, 24, 0, 10000);
     //newRedSoloAWP();
     //chassis.turnToHeading(45, 100000);
-    negRedElims();
+    //negRedElims();
     //simpleBlueAwp();
+    //negBlueQuals();
+    negBlueElims();
 }
 
 void opcontrol() {
