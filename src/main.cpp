@@ -1,4 +1,5 @@
 #include "main.h"
+<<<<<<< HEAD
 #include "pros/distance.hpp"
 #include "robodash/api.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
@@ -353,6 +354,9 @@ void wrapHandleConveyor() {
 		pros::delay(5);
 	}
 }
+=======
+#include "robodash/api.h" 
+>>>>>>> 022102f9b53f085dde0daa04bbb9c6eebd49c00d
 
 void PositionTracker() {
     while (true) {
@@ -368,6 +372,7 @@ void PositionTracker() {
     }
 }
 
+<<<<<<< HEAD
 
 float wallDistance (bool left) {
 if (left) {
@@ -515,6 +520,15 @@ void AutonSkills() {
 
 }
 
+=======
+rd::Selector selector({
+  {"Solo Awp Red", &simpleRedAwp},
+  {"Solo Awp Blue", &simpleBlueAwp},
+  {"Neg Red Quals", &negRedQuals},
+  {"Neg Blue Quals", &negBlueQuals},
+  {"Pos Red", &posRed},
+});
+>>>>>>> 022102f9b53f085dde0daa04bbb9c6eebd49c00d
 
 void initialize() {
 	pros::lcd::initialize();
@@ -522,14 +536,20 @@ void initialize() {
   chassis.calibrate();
 	pros::Task pos(&PositionTracker);	
   pros::Task ColorSort(&wrapHandleConveyor);
+<<<<<<< HEAD
   left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
   right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
+=======
+	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+>>>>>>> 022102f9b53f085dde0daa04bbb9c6eebd49c00d
 }
 
 void disabled() {
-  left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
-	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+  left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
 }
 
@@ -537,19 +557,27 @@ void competition_initialize() {
 }
 
 void autonomous() {
+<<<<<<< HEAD
   //selector.run_auton();
   //redSoloAWP();
   AutonSkills();
   //chassis.moveToPoint(0, 72, 1000);
+=======
+    selector.run_auton();
+>>>>>>> 022102f9b53f085dde0daa04bbb9c6eebd49c00d
 }
 
 void opcontrol() {
-pros::Task  LB(&LBtask);
+ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
+left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+pros::Task  LB(&wrapHandleLbCommands);
 pros::Task ColorSort(&wrapHandleConveyor);
 	while (true) {
         handleDoinkerCommands();
+        handleOtherDoinkerCommands();
         handleIntakeCommands();
-	    handleMogoCommands();
+	      handleMogoCommands();
         handleDriveCommands();
         handleAllianceColorToggle();
 		pros::delay(20);
