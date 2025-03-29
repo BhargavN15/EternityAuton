@@ -74,7 +74,11 @@ void opcontrol(void);
 /**
  * You can add C++-only headers here
  */
-//#include <iostream>
+#include <iostream>
+#include "setup.hpp"
+#include "op_control.hpp"
+#include "autons.hpp"
+
 #endif
 
 #endif  // _PROS_MAIN_H_

@@ -1,0 +1,18 @@
+#pragma once
+
+void simpleRedAwp();
+void simpleBlueAwp();
+
+void posRedRingRush();
+void posBlueRingRush();
+
+void posRed();
+void posBlue();
+
+void negRedQuals();
+void negBlueQuals();
+
+void negRedElims();
+void negBlueElims();
+
+void machinaAlliance();
