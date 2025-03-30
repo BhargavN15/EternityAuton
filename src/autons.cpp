@@ -1,9 +1,9 @@
 #include "main.h"
-  
+
   void simpleRedAwp() {
     // 
     _isAllianceColorBlue = false;
-  
+    std::cout << "Running simpleRedAwp" << std::endl; 
     chassis.moveToPoint(0, 9, 700); // 10
   
     ladybrown.move_absolute(-145, 200);
@@ -55,11 +55,9 @@
     pros::delay(700);
     intake.move(0);
   }
-  
   void simpleBlueAwp() {
-    // 
     _isAllianceColorBlue = true;
-  
+    std::cout << "Running simpleBlueAwp" << std::endl;
     chassis.moveToPoint(0, 9, 700);
   
     ladybrown.move_absolute(-145, 200);
@@ -110,10 +108,9 @@
     pros::delay(700);
     intake.move(0);
   }
-  
   void posRedRingRush() {
     _isAllianceColorBlue = false;
-  
+    std::cout << "Running posRedRingRush" << std::endl;
     chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
     chassis.swingToHeading(-36.43, lemlib::DriveSide::RIGHT, 700, {.minSpeed = 20, .earlyExitRange = 30});
     chassis.moveToPose(11.24, -35.53, -35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
@@ -165,10 +162,9 @@
     //chassis.moveToPoint(-19.49, 3.70, 1000, {.forwards = false, .minSpeed = 60,.earlyExitRange = 3});
     //rightDoinker.set_value(true);
   }
-  
   void posBlueRingRush() {
     _isAllianceColorBlue = true;
-  
+    std::cout << "Running posBlueRingRush" << std::endl;
     chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
     chassis.swingToHeading(36.43, lemlib::DriveSide::LEFT, 700, {.minSpeed = 20, .earlyExitRange = 30});
     chassis.moveToPose(-11.24, -35.53, 35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
@@ -223,11 +219,10 @@
     //chassis.moveToPoint(-19.49, 3.70, 1000, {.forwards = false, .minSpeed = 60,.earlyExitRange = 3});
     //rightDoinker.set_value(true);
   }
-  
   void negRedQuals(){
     _isAllianceColorBlue = false;
     chassis.moveToPoint(0, 10, 700);
-  
+    std::cout << "Running negRedQuals" << std::endl;
     ladybrown.move_absolute(-145, 200);
     pros::delay(200);
     intake.move(127);
@@ -278,12 +273,11 @@
     left_dt.move(0);
     right_dt.move(0);
     ladybrown.move_absolute(-1000, 200);
-  }
-  
+  } 
   void negRedElims(){
     _isAllianceColorBlue = false;
     chassis.moveToPoint(0, 10, 700);
-  
+    std::cout << "Running negRedElims" << std::endl;
     ladybrown.move_absolute(-145, 200);
     pros::delay(200);
     intake.move(127);
@@ -329,9 +323,9 @@
     
     chassis.moveToPoint(-10, 20, 3000);
   }
-  
   void negBlueElims () {
     _isAllianceColorBlue = true;
+    std::cout << "Running negBlueElims" << std::endl;
     //moves towards aws
     chassis.moveToPoint(0, 8.75, 700);
     //primes ladybrown
@@ -386,9 +380,9 @@
     chassis.moveToPose(5, 18, 0, 5000, {.minSpeed=80});
     
   }
-  
   void negBlueQuals () {
     _isAllianceColorBlue = true;
+    std::cout << "Running negBlueQuals" << std::endl;
     //moves towards aws
     chassis.moveToPoint(0, 8.75, 700);
     //primes ladybrown
@@ -444,11 +438,10 @@
     //intake.move(0);
   
   }
-  
-  
   void posRed() {
     //sets color to red
     _isAllianceColorBlue = false;
+    std::cout << "Running posRed" << std::endl;
     //moves forward to the correct position for mogo clamp
     chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
     //swing to the correct angle
@@ -478,9 +471,9 @@
     ladybrown.move_absolute(-1100, 200);
     //ends at 8 seconds
   }
-  //function for positive blue, clamps a mogo, picks up a ring, and touches ladder
   void posBlue() {
     _isAllianceColorBlue = true;
+    std::cout << "Running posBlue" << std::endl;
     chassis.moveToPoint(0, -16, 1000, {.forwards = false, .minSpeed = 20, .earlyExitRange = 2});
     chassis.swingToHeading(36.43, lemlib::DriveSide::LEFT, 700, {.minSpeed = 20, .earlyExitRange = 30});
     chassis.moveToPose(-11.24, -35.53, 35.30, 2000, {.forwards = false, .maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 1});
@@ -498,9 +491,8 @@
     pros::delay(700);
     ladybrown.move_absolute(-1100, 200);
   }
-  //litearly just goes forward cause lwk machina a bum ahh team like who even are you (JK ILY SO MUCH PARTHIV)
   void machinaAlliance() {
     _isAllianceColorBlue = true;
-  
+    std::cout << "Running machinaAlliance" << std::endl;
     chassis.moveToPoint(0, -10, 1000, {.forwards = false});
   }

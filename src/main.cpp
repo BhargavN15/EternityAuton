@@ -15,6 +15,7 @@ void PositionTracker() {
     }
 }
 
+
 rd::Selector selector({
   {"Solo Awp Red", &simpleRedAwp},
   {"Solo Awp Blue", &simpleBlueAwp},
@@ -23,15 +24,24 @@ rd::Selector selector({
   {"Pos Red", &posRed},
 });
 
+rd::Console console;
+
 void initialize() {
-	pros::lcd::initialize();
-  //selector.focus();
+	//pros::lcd::initialize();
+	//pros::Task pos(&PositionTracker);	
   chassis.calibrate();
-	pros::Task pos(&PositionTracker);	
   pros::Task ColorSort(&wrapHandleConveyor);
 	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+
+  selector.on_select([](std::optional<rd::Selector::routine_t> routine) {
+		if (routine == std::nullopt) {
+			std::cout << "No routine selected" << std::endl;
+		} else {
+			std::cout << "Selected Routine: " << routine.value().name << std::endl;
+		}
+	});
 }
 
 void disabled() {
@@ -45,7 +55,7 @@ void competition_initialize() {
 }
 
 void autonomous() {
-    selector.run_auton();
+  selector.run_auton();
 }
 
 void opcontrol() {
