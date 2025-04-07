@@ -1,4 +1,7 @@
 #include "main.h"
+#include "pros/llemu.hpp"
+
+  
 
   void simpleRedAwp() {
     // 
@@ -495,4 +498,75 @@
     _isAllianceColorBlue = true;
     std::cout << "Running machinaAlliance" << std::endl;
     chassis.moveToPoint(0, -10, 1000, {.forwards = false});
+  }
+
+ 
+  
+  void tuningTurnPid() {
+    chassis.turnToHeading(20, 1000, {}, false);
+    pros::delay(1000);
+    float twentyDeg = imu.get_heading();
+
+    chassis.turnToHeading(0, 1000, {}, false);
+    pros::delay(1000);
+    float negTwentyDeg = imu.get_heading();
+
+    chassis.turnToHeading(45, 1000, {}, false);
+    pros::delay(1000);
+    float fortyFiveDeg = imu.get_heading();
+
+    chassis.turnToHeading(0, 1000, {}, false);
+    pros::delay(1000);
+    float negFortyFiveDeg = imu.get_heading();
+
+    chassis.turnToHeading(90, 1000, {}, false);
+    pros::delay(1000);
+    float ninetyDeg = imu.get_heading();
+
+    chassis.turnToHeading(0, 1000, {}, false);
+    pros::delay(1000);
+    float negNinetyDeg = imu.get_heading();
+
+    chassis.turnToHeading(135, 1000, {}, false);
+    pros::delay(1000);
+    float oneThirtyFiveDeg = imu.get_heading();
+
+    chassis.turnToHeading(0, 1000, {}, false);
+    pros::delay(1000);
+    float negOneThirtyFiveDeg = imu.get_heading();
+
+    pros::lcd::print(3, "20: %.2f, -20: %.2f", twentyDeg, negTwentyDeg);
+    pros::lcd::print(4, "45: %f, -45: %f",fortyFiveDeg, negFortyFiveDeg);
+    pros::lcd::print(5, "90: %.2f, -90: %.2f", ninetyDeg, negNinetyDeg);
+    pros::lcd::print(6, "135: %.2f, -135: %.2f", oneThirtyFiveDeg, negOneThirtyFiveDeg);
+  }
+
+  void tuningLateralPid() {
+    /*chassis.moveToPoint(0, 10, 1000);
+    pros::delay(1000);
+    float tenY = chassis.getPose().y;
+
+    chassis.moveToPoint(0, 0, 1000, {.forwards = false});
+    pros::delay(1000);
+    float negTenY = chassis.getPose().y;
+
+    chassis.moveToPoint(0, 24, 2000);
+    pros::delay(1000);
+    float twentyFourY = chassis.getPose().y;
+
+    chassis.moveToPoint(0, 0, 2000, {.forwards = false});
+    pros::delay(1000);
+    float negTwentyFourY = chassis.getPose().y;*/
+
+    chassis.moveToPose(0, 48, 0,3000);
+    pros::delay(1000);
+    float fortyEightY = chassis.getPose().y;
+
+    chassis.moveToPose(0, 0, 0, 3000, {.forwards = false});
+    pros::delay(1000);
+    float negFortyEightY = chassis.getPose().y;
+
+    /*pros::lcd::print(3, "20: %.2f, -20: %.2f", tenY, negTenY);
+    pros::lcd::print(4, "45: %f, -45: %f",twentyFourY, negTwentyFourY);*/
+    pros::lcd::print(5, "90: %.2f, -90: %.2f", fortyEightY, negFortyEightY);
   }

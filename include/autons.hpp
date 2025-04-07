@@ -16,3 +16,6 @@ void negRedElims();
 void negBlueElims();
 
 void machinaAlliance();
+
+void tuningTurnPid();
+void tuningLateralPid();
