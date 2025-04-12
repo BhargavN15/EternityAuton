@@ -32,8 +32,8 @@ void initialize() {
 	pros::Task pos(&PositionTracker);	
   chassis.calibrate();
   pros::Task ColorSort(&wrapHandleConveyor);
-	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
-	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 
   selector.on_select([](std::optional<rd::Selector::routine_t> routine) {
