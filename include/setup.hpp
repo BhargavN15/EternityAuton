@@ -34,15 +34,15 @@ inline lemlib::OdomSensors sensors(&verticalTrackingWheel,
 							&imu
 );
 
-inline lemlib::ControllerSettings lateral_controller(5, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              35, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
-                                              10 // maximum acceleration (slew)
+inline lemlib::ControllerSettings lateral_controller(6.5,//oportional gain (kP)
+                                            0, // integral gain (kI)
+                                        52, // derivative gain (kD)
+                                         1,//windup
+                                           1.50, // small error range, in inches
+                                          50, // small error range timeout, in milliseconds
+                                           2, // large error1range, in inches
+                                         200, // large error range timeout, in milliseconds
+                                              9// maximum acceleration (slew)
 );
 
 // angular PID controller
