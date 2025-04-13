@@ -34,15 +34,15 @@ inline lemlib::OdomSensors sensors(&verticalTrackingWheel,
 							&imu
 );
 
-inline lemlib::ControllerSettings lateral_controller(5, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              100, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
-                                              0 // maximum acceleration (slew)
+inline lemlib::ControllerSettings lateral_controller(6.5,//oportional gain (kP)
+                                            2, // integral gain (kI)
+                                        69, // derivative gain (kD)
+                                         1.2,//windup
+                                           1.50, // small error range, in inches
+                                          50, // small error range timeout, in milliseconds
+                                           2, // large error1range, in inches
+                                         200, // large error range timeout, in milliseconds
+                                              7// maximum acceleration (slew)
 );
 
 // angular PID controller
@@ -59,16 +59,16 @@ inline lemlib::ControllerSettings angular_controller(4, // proportional gain (kP
 
 // input curve for throttle input during driver control
 inline lemlib::ExpoDriveCurve
-    throttle_curve(3,    // joystick deadband out of 127
+    throttle_curve(0,    // joystick deadband out of 127
                    0,   // minimum output where drivetrain will move out of 127
-                   1.017 // expo curve gain
+               1.019// expo curve gain
     );
 
 // input curve for steer input during driver control
 inline lemlib::ExpoDriveCurve
-    steer_curve(3,    // joystick deadband out of 127
+    steer_curve(0,    // joystick deadband out of 127
                 0,   // minimum output where drivetrain will move out of 127
-                1.017 // expo curve gain
+        1.019//xpo curve gain
     );
 
 

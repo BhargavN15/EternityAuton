@@ -1,5 +1,6 @@
 #include "main.h"
 #include "autons.hpp"
+#include "op_control.hpp"
 #include "robodash/api.h" 
 
 void PositionTracker() {
@@ -58,7 +59,8 @@ void competition_initialize() {
 void autonomous() {
   //selector.run_auton();
   //tuningTurnPid();
-  tuningLateralPid();
+//tuningLateralPid();
+simpleRedAwp();
 }
 
 void opcontrol() {
@@ -72,8 +74,8 @@ pros::Task ColorSort(&wrapHandleConveyor);
         handleOtherDoinkerCommands();
         handleIntakeCommands();
 	      handleMogoCommands();
-        handleDriveCommands();
         handleAllianceColorToggle();
+        garyDrive();
 		pros::delay(20);
 	}
 }

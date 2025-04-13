@@ -1,7 +1,8 @@
 #include "main.h"
+#include "pros/misc.h"
 
 void handleArcade() {
-	int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+	  int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int rightX = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
     // move the robot
     chassis.arcade(leftY, rightX);
@@ -13,11 +14,12 @@ void handleTank() {
     // move the robot
     chassis.tank(leftY, rightY);
 }
-
+/*
 void handleDriveCommands() {
 	handleArcade();
 	//handleTank();
 }
+*/
 
 bool intake_on = false;  
 bool intake_back = false;
@@ -32,7 +34,7 @@ void handleIntakeCommands() {
             intake_on = false;          
         }
     }
-
+    /*
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
         if (!intake_back) {
             intake.move_velocity(-600); 
@@ -43,14 +45,22 @@ void handleIntakeCommands() {
         }
         intake_on = true; 
     }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-            intake.move_velocity(0); 
-            intake_on = false; 
-}
+    */
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
+      intake.move_velocity(-600);
+    }
+    else if (intake_on){
+      intake.move_velocity(600);
+    }
+    else {
+      intake.move_velocity(0);
+    }
 }
 
+
+
 const int numStates = 2;
-int states[numStates] = {0, -145};
+int states[numStates] = {0, -245};
 int descorePos = -1050;
 int currState = 0;
 int target = 0;
@@ -80,10 +90,10 @@ void liftControl() {
 }
 
 void handleLbCommands() {
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
         ladybrown.move(-127);
         manualControl = true;
-    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
         ladybrown.move(127);
         manualControl = true; 
     } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
@@ -138,7 +148,7 @@ void handleOtherDoinkerCommands() {
 
 bool _isMogoEngaged = false;
 void handleMogoCommands() {
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
     if (_isMogoEngaged == false) {
       mogo.set_value(true);
       _isMogoEngaged = true;
@@ -269,4 +279,12 @@ void wrapHandleConveyor() {
     handleConveyor1();
 		pros::delay(5);
 	}
+}
+
+void neelDrive() {
+  handleArcade();
+}
+
+void garyDrive() {
+  handleTank();
 }
