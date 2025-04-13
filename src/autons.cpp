@@ -557,13 +557,12 @@
     chassis.moveToPoint(0, 0, 2000, {.forwards = false});
     pros::delay(1000);
     float negTwentyFourY = chassis.getPose().y;*/
-
-    chassis.moveToPose(0, 48, 0,3000);
-    pros::delay(1000);
+    chassis.moveToPose(0, 48, 0,4000,{},false);
+    //pros::delay(1000);
     float fortyEightY = chassis.getPose().y;
 
-    chassis.moveToPose(0, 0, 0, 3000, {.forwards = false});
-    pros::delay(1000);
+    chassis.moveToPose(0, 0, 0, 5000, {.forwards = false},false);
+    //pros::delay(1000);
     float negFortyEightY = chassis.getPose().y;
 
     /*pros::lcd::print(3, "20: %.2f, -20: %.2f", tenY, negTenY);

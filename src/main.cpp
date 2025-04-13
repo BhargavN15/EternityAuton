@@ -1,10 +1,12 @@
 #include "main.h"
 #include "autons.hpp"
+#include "op_control.hpp"
 #include "robodash/api.h" 
 
 void PositionTracker() {
     while (true) {
-    //pros::lcd::print(1, "X: %.2f, Y: %.2f, Theta: %.2f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+    pros::lcd::print(1, "X: %.2f, Y: %.2f, Theta: %.2f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+
 		std::uint32_t now = pros::millis();
 		std::int32_t intakePosition = intake.get_raw_position(&now);
 
@@ -59,6 +61,7 @@ void autonomous() {
   //selector.run_auton();
   //tuningTurnPid();
   tuningLateralPid();
+  //simpleRedAwp();
 }
 
 void opcontrol() {
@@ -72,8 +75,8 @@ pros::Task ColorSort(&wrapHandleConveyor);
         handleOtherDoinkerCommands();
         handleIntakeCommands();
 	      handleMogoCommands();
-        handleDriveCommands();
         handleAllianceColorToggle();
+        garyDrive();
 		pros::delay(20);
 	}
 }

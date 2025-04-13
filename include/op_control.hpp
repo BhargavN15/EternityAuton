@@ -3,7 +3,9 @@
 // drive controls
 void handleArcade();
 void handleTank();
-void handleDriveCommands();
+//void handleDriveCommands();
+void garyDrive();
+void neelDrive();
 
 // doinker controls
 void handleDoinkerCommands();
