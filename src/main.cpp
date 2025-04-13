@@ -5,7 +5,7 @@
 
 void PositionTracker() {
     while (true) {
-    //pros::lcd::print(1, "X: %.2f, Y: %.2f, Theta: %.2f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+    pros::lcd::print(1, "X: %.2f, Y: %.2f, Theta: %.2f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
 		std::uint32_t now = pros::millis();
 		std::int32_t intakePosition = intake.get_raw_position(&now);
 
@@ -59,8 +59,8 @@ void competition_initialize() {
 void autonomous() {
   //selector.run_auton();
   //tuningTurnPid();
-//tuningLateralPid();
-simpleRedAwp();
+tuningLateralPid();
+//simpleRedAwp();
 }
 
 void opcontrol() {
