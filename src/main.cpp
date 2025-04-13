@@ -6,6 +6,7 @@
 void PositionTracker() {
     while (true) {
     pros::lcd::print(1, "X: %.2f, Y: %.2f, Theta: %.2f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+
 		std::uint32_t now = pros::millis();
 		std::int32_t intakePosition = intake.get_raw_position(&now);
 
@@ -33,8 +34,8 @@ void initialize() {
 	pros::Task pos(&PositionTracker);	
   chassis.calibrate();
   pros::Task ColorSort(&wrapHandleConveyor);
-	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
-	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 
   selector.on_select([](std::optional<rd::Selector::routine_t> routine) {
