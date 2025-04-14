@@ -59,8 +59,8 @@ void competition_initialize() {
 void autonomous() {
   //selector.run_auton();
   //tuningTurnPid();
-  tuningLateralPid();
-  //simpleRedAwp();
+  //tuningLateralPid();
+  simpleRedAwp();
 }
 
 void opcontrol() {

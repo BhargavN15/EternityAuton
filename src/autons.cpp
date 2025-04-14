@@ -1,62 +1,22 @@
+#include "lemlib/chassis/chassis.hpp"
 #include "main.h"
 #include "pros/llemu.hpp"
+#include "setup.hpp"
 
   
 
   void simpleRedAwp() {
-    // 
     _isAllianceColorBlue = false;
     std::cout << "Running simpleRedAwp" << std::endl; 
-    chassis.moveToPoint(0, 9, 700); // 10
-  
-    ladybrown.move_absolute(-145, 200);
-    pros::delay(200);
-    intake.move(127);
-  
-    chassis.moveToPose(-1.51 , 10.82, 67, 1000);
-  
-    pros::delay(500);
-    intake.move(0);
-    ladybrown.move_relative(-1400, 1000);
-    pros::delay(400);
-    chassis.moveToPose(-34.91, -7.91, 59.66, 1500, {.forwards = false,.maxSpeed = 80});
-    pros::delay(1100); 
-    intake.move(127);
-    mogo.set_value(true);
-    chassis.turnToHeading(180, 750);
-    chassis.moveToPoint(-33.48, -22.96 , 1000);
-    chassis.turnToPoint(-10, 5, 750);
-  
-    //chassis.moveToPoint(-10, 5, 3000, {.minSpeed = 30, .earlyExitRange = 15});
-    chassis.moveToPoint(-10, 5, 3000);
-    chassis.turnToHeading(0, 500, {.minSpeed = 30, .earlyExitRange = 30});
-    chassis.moveToPose(-9, 19.5, 0, 1500, {/*.maxSpeed =60*/}); // y was 23.5, 21.5
-    pros::delay(50);
-    chassis.moveToPoint(-10, 32, 800, {.minSpeed = 70}, false);
-  
-  
-    chassis.turnToHeading(180, 750,{}, false);
-    pros::delay(400);
-    mogo.set_value(false);
-  
-    
-    chassis.swingToHeading(100, lemlib::DriveSide::LEFT, 750);
-  
-    chassis.moveToPose(-34.36, 43.39, 123.04, 1500, {.forwards = false}); // y was 45.39
-    intake.move(0);
-    ladybrown.move_absolute(-400, 200);
-    pros::delay(1100);
-    intake.move(127);
-    mogo.set_value(true);
-  
-    chassis.turnToHeading(0, 1000, {.minSpeed = 20, .earlyExitRange = 30});
-    chassis.moveToPoint(-33.48, 61 , 2000, {},false);
-    pros::delay(100);
-  
-    ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
-    chassis.moveToPoint(-40, 34, 2000, {.forwards = false, .minSpeed = 200, .earlyExitRange = 3});
+    ladybrown.set_zero_position(98);
+    ladybrown.move_relative(-1400, 200);
     pros::delay(700);
-    intake.move(0);
+    chassis.moveToPoint(0, -5, 1000, {.forwards = false});
+    chassis.swingToHeading(35, lemlib::DriveSide::RIGHT, 500);
+    ladybrown.move_absolute(0, 200);
+    chassis.moveToPose(-24.99, -34.19, 22.87,2000, {.forwards = false}, false);
+    mogo.set_value(true);
+
   }
   void simpleBlueAwp() {
     _isAllianceColorBlue = true;
