@@ -19,18 +19,52 @@
     ladybrown.move(127);
     pros::delay(600);
     ladybrown.move(0);
-    pros::delay(100);
+    pros::delay(50);
     ladybrown.set_zero_position(ladybrown.get_position());
   
     mogo.set_value(true);
 
-    chassis.turnToPoint(7.59, -52.29, 750);
-    chassis.moveToPoint(7.59, -52.29, 2000);
+    chassis.turnToPoint(6.59, -52.29, 750);
+    chassis.moveToPoint(6.59, -52.29, 2000);
 
     intake.move(127);
 
     chassis.turnToPoint(22.74, -42.13, 700);
     chassis.moveToPoint(22.74, -42.18, 2000);
+
+    chassis.turnToPoint(-3.94, -11.61, 700);
+    chassis.moveToPoint(-3.94, -11.61, 1500, {.minSpeed = 30, .earlyExitRange = 8});
+
+    intakeRaise.set_value(true);
+
+    chassis.moveToPoint(-7.68, -5.38, 1000, {.maxSpeed = 70});
+    pros::delay(250);
+    intakeRaise.set_value(false);
+
+    chassis.turnToPoint(-24.50, 13.26, 1000, {.forwards = false,.direction = lemlib::AngularDirection::CW_CLOCKWISE});
+    intake.move(0);
+    chassis.moveToPoint(-24.5, 13.26, 2000, {.forwards = false});
+    intake.move(127);
+    pros::delay(400);
+    mogo.set_value(false);
+
+    chassis.swingToPoint(-46.89, -12.19, lemlib::DriveSide::LEFT, 700, {.forwards = false});
+    intake.move(0);
+    chassis.moveToPoint(-46.89, -12.19, 2000, {.forwards = false, .maxSpeed = 80});
+    ladybrown.move_absolute(-1300, 200);
+    pros::delay(1000);
+    mogo.set_value(true);
+
+    chassis.turnToPoint(-63.34, 0.22, 700);
+    intake.move(127);
+    chassis.moveToPoint(-63.34, 0.22, 1000, {}, false);
+
+    pros::delay(50);
+    intake.move(0);
+
+    chassis.turnToPoint(-46.68, -16.95, 1000);
+    chassis.moveToPoint(-46.68, -16.95, 2000);
+    intake.move(127);
 
     /*ladybrown.set_zero_position(98);
     ladybrown.move_relative(-1400, 200);

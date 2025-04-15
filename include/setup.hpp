@@ -2,6 +2,7 @@
 
 #include "api.h"
 #include "lemlib/api.hpp"
+#include "pros/adi.hpp"
 
 // general setup
 
@@ -84,5 +85,6 @@ inline pros::Motor intake(-10, pros::MotorGearset::blue);
 inline pros::MotorGroup ladybrown({-12, 21});
 inline pros::adi::DigitalOut mogo('B');
 inline pros::adi::DigitalOut leftDoinker('C');
-inline pros::adi::DigitalOut rightDoinker('A');
+inline pros::adi::DigitalOut intakeRaise('A');
+inline pros::adi::DigitalOut rightDoinker('D');
 inline pros::Optical intakeOptical(10);
