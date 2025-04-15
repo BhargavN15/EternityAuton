@@ -19,3 +19,5 @@ void machinaAlliance();
 
 void tuningTurnPid();
 void tuningLateralPid();
+
+void isLBDown();

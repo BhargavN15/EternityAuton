@@ -7,15 +7,39 @@
 
   void simpleRedAwp() {
     _isAllianceColorBlue = false;
-    std::cout << "Running simpleRedAwp" << std::endl; 
-    ladybrown.set_zero_position(98);
+    std::cout << "Running simpleRedAwp" << std::endl;
+
+    chassis.moveToPoint(0, 5, 1000);
+    ladybrown.move_relative(-1400, 200);
+    pros::delay(700);
+
+    chassis.moveToPoint(0, -31, 2000, {.forwards = false, .maxSpeed = 80});
+    
+    pros::delay(200);
+    ladybrown.move(127);
+    pros::delay(600);
+    ladybrown.move(0);
+    pros::delay(100);
+    ladybrown.set_zero_position(ladybrown.get_position());
+  
+    mogo.set_value(true);
+
+    chassis.turnToPoint(7.59, -52.29, 750);
+    chassis.moveToPoint(7.59, -52.29, 2000);
+
+    intake.move(127);
+
+    chassis.turnToPoint(22.74, -42.13, 700);
+    chassis.moveToPoint(22.74, -42.18, 2000);
+
+    /*ladybrown.set_zero_position(98);
     ladybrown.move_relative(-1400, 200);
     pros::delay(700);
     chassis.moveToPoint(0, -5, 1000, {.forwards = false});
     chassis.swingToHeading(35, lemlib::DriveSide::RIGHT, 500);
     ladybrown.move_absolute(0, 200);
     chassis.moveToPose(-24.99, -34.19, 22.87,2000, {.forwards = false}, false);
-    mogo.set_value(true);
+    mogo.set_value(true);*/
 
   }
   void simpleBlueAwp() {
