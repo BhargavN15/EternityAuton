@@ -21,3 +21,5 @@ void tuningTurnPid();
 void tuningLateralPid();
 
 void isLBDown();
+
+void redSevenRingNeg();

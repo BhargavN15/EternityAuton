@@ -1,5 +1,36 @@
+#include "op_control.hpp"
 #include "main.h"
+#include "pros/llemu.hpp"
 #include "pros/misc.h"
+#include "pros/misc.hpp"
+#include "setup.hpp"
+
+bool _isMogoEngaged = false;
+
+bool isMogoCentered() {
+  if (mogoRight.get_distance() < 5 && mogoLeft.get_distance() < 5) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+void autoClamp() {
+  while (true) {
+    if (isMogoCentered()) {
+      mogo.set_value(true);
+      _isMogoEngaged = true;
+      break;
+    }
+  }
+} 
+
+
+void engageAutoClamp() {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+    pros::Task clamp(&autoClamp);
+  }
+}
 
 void handleArcade() {
 	  int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
@@ -34,7 +65,7 @@ void handleIntakeCommands() {
             intake_on = false;          
         }
     }
-    /*
+    
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
         if (!intake_back) {
             intake.move_velocity(-600); 
@@ -45,16 +76,16 @@ void handleIntakeCommands() {
         }
         intake_on = true; 
     }
-    */
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
-      intake.move_velocity(-600);
+    
+    /*if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){
+      intake.move(-128);
     }
     else if (intake_on){
-      intake.move_velocity(600);
+      intake.move(127);
     }
     else {
-      intake.move_velocity(0);
-    }
+      intake.move(0);
+    }*/
 }
 
 
@@ -146,7 +177,7 @@ void handleOtherDoinkerCommands() {
   }
 }
 
-bool _isMogoEngaged = false;
+
 void handleMogoCommands() {
   if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
     if (_isMogoEngaged == false) {
@@ -182,7 +213,7 @@ bool isRingRed(double ringHue) {
   return ringHue < RED_MAX || ringHue > RED_MIN; // only return as true if detected hue is within the range we set
 }
 
-const int HOOK_CYCLE = 2250 / 3; // note this isn't completely accurate as the hooks
+const int HOOK_CYCLE = 1677 / 3; // note this isn't completely accurate as the hooks
                                  // aren't completely evenly spaced out 3249
 
 std::int32_t _remainderAtDetection = 0;
@@ -252,14 +283,18 @@ void handleConveyor1() {
                                  !_isAllianceColorBlue && isRingBlue(currentHue);
 
     pros::lcd::print(4, "P:%d,H:%f,Pos:%d,D:%d", currentProximity, currentHue, intakePosition, shouldRingBeDiscarded ? 1 : 0);
+    pros::lcd::print(5, "NHC: %D", getNextHookCycle());
 
     if (shouldRingBeDiscarded) { //if the ring should be discarded...
       // we calculate how far the hook is from the position we want it to be for color sort
       std::int32_t remainder = intakePosition % HOOK_CYCLE;
 
       // move conveyor to stop position
-      intake.move_absolute(intakePosition + HOOK_CYCLE - remainder + 140, 200);
-
+      intake_on = false;
+      //intake.move(0);
+      intake.move_absolute(intakePosition + HOOK_CYCLE - remainder + 150, 600);
+      intake_on = true;
+      pros::delay(10);
       // wait for it to reach the stop position
       while (intake.get_actual_velocity() > 0) {
           pros::delay(2);
@@ -268,16 +303,62 @@ void handleConveyor1() {
       // restart conveyor after 500 milliseconds to allow the ring to fly out
       pros::delay(400);
       intake.move(127);
+      intake_on = true;
 	  }
   }
 }
 
+void handleConveyor2() {
+  intakeOptical.set_led_pwm(100);
+
+  if (intake.get_actual_velocity() <= 0) {
+    return;
+  }
+
+  int PROXIMITY_THRESHOLD = 200;
+
+  int currentProximity = intakeOptical.get_proximity();
+  double currentHue = intakeOptical.get_hue();
+
+  if (
+    (isRingBlue(currentHue) || isRingRed(currentHue)) && // are we detecting red or blue
+    currentProximity > PROXIMITY_THRESHOLD /* is ring within proximity */) { 
+  
+      // checks whether or not the color we detected need to be discarded
+      bool shouldRingBeDiscarded = _isAllianceColorBlue && isRingRed(currentHue) ||
+                                   !_isAllianceColorBlue && isRingBlue(currentHue);
+  
+      pros::lcd::print(4, "P:%d,H:%f,D:%d", currentProximity, currentHue, shouldRingBeDiscarded ? 1 : 0);
+  
+      if (shouldRingBeDiscarded) { 
+        /*while (currentProximity > PROXIMITY_THRESHOLD) {
+          currentProximity = intakeOptical.get_proximity();
+          pros::delay(10);
+        }
+        intake_on = false;
+        intake.move(0);
+        intake.move_relative(-300, 600);*/
+        pros::delay(50);
+        intake_on = false;
+        intake.move(0);
+        
+        
+        
+        /*pros::delay(100);
+        intake_on = false;
+        intake.move(0);
+        pros::delay(250);
+        intake.move(127);
+        intake_on = true;*/
+      }
+    }
+}
 
 void wrapHandleConveyor() {
 	while (true) {
-		//handleConveyor1();
-    handleConveyor1();
-		pros::delay(5);
+		handleConveyor1();
+    //handleConveyor2();
+		pros::delay(10);
 	}
 }
 

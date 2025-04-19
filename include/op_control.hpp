@@ -1,5 +1,7 @@
 #pragma once
 
+
+
 // drive controls
 void handleArcade();
 void handleTank();
@@ -26,3 +28,5 @@ inline bool _isAllianceColorBlue = false;
 
 // ladybrown PID funciton
 void wrapHandleLbCommands();
+
+void engageAutoClamp();

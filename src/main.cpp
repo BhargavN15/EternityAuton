@@ -9,8 +9,8 @@ void PositionTracker() {
 		std::uint32_t now = pros::millis();
 		std::int32_t intakePosition = intake.get_raw_position(&now);
 
-		//pros::lcd::print(2, "Hue: %.2f, Prox: %d", intakeOptical.get_hue(), intakeOptical.get_proximity());
-		///pros::lcd::print(3, "Pos: %d", intakePosition);
+		pros::lcd::print(2, "Hue: %.2f, Prox: %d", intakeOptical.get_hue(), intakeOptical.get_proximity());
+		pros::lcd::print(3, "Pos: %d", intakePosition);
         pros::delay(10); // Delay to avoid overloading the system
 
         pros::delay(10); // Delay to avoid overloading the system
@@ -32,7 +32,6 @@ void initialize() {
 	pros::lcd::initialize();
 	pros::Task pos(&PositionTracker);	
   chassis.calibrate();
-  pros::Task ColorSort(&wrapHandleConveyor);
 	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
@@ -57,19 +56,25 @@ void competition_initialize() {
 }
 
 void autonomous() {
+  pros::Task ColorSort(&wrapHandleConveyor);
   //selector.run_auton();
   //tuningTurnPid();
   //tuningLateralPid();
-  simpleRedAwp();
+  //simpleRedAwp();
+  //redSevenRingNeg();
+  posRedRingRush();
+  //intake.move_absolute(560+165, 600);
 }
 
 void opcontrol() {
 ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
 left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+//intake.move_absolute(560+165, 600);
 pros::Task  LB(&wrapHandleLbCommands);
 pros::Task ColorSort(&wrapHandleConveyor);
 	while (true) {
+        //engageAutoClamp();
         handleDoinkerCommands();
         handleOtherDoinkerCommands();
         handleIntakeCommands();
