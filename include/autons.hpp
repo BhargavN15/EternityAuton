@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autons.hpp"
 void simpleRedAwp();
 void simpleBlueAwp();
 
@@ -21,5 +22,8 @@ void tuningTurnPid();
 void tuningLateralPid();
 
 void isLBDown();
+void worldsGoalRush();
 
 void redSevenRingNeg();
+
+void AutonSkills();

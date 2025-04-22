@@ -1,6 +1,7 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "main.h"
 #include "pros/llemu.hpp"
+#include "pros/rtos.hpp"
 #include "setup.hpp"
 
   void redSevenRingNeg() {
@@ -642,3 +643,290 @@
     pros::lcd::print(4, "45: %f, -45: %f",twentyFourY, negTwentyFourY);*/
     pros::lcd::print(5, "90: %.2f, -90: %.2f", fortyEightY, negFortyEightY);
   }
+
+  void worldsGoalRush () {
+    chassis.setPose(0,0,0);
+    chassis.moveToPose(0, 25, 0,3000, {.minSpeed=95});
+    intake.move(127);
+    rightDoinker.set_value(true);
+    if (20 > intakeOptical.get_hue() || intakeOptical.get_hue() > 340 ) {
+    intake.move_velocity(0);
+    }
+    pros::delay(950);
+    doinkerMogo.set_value(true);
+    pros::delay(200);
+    intake.move_velocity(0);
+    chassis.moveToPoint(0, 7,2000, {.forwards=false,.minSpeed=85},false);
+    rightDoinker.set_value(false);
+    doinkerMogo.set_value(false);
+    chassis.turnToPoint(5,22,1000, {.forwards=false});
+    chassis.moveToPoint(5,22,2000, {.forwards=false,.maxSpeed=85});
+    pros::delay(600);
+    mogo.set_value(true);
+    /*
+    intake.move_velocity(600);
+    chassis.moveToPoint(3,12.5,2000, {.minSpeed=85});
+    pros::delay(300);
+    mogo.set_value(false);
+    chassis.swingToPoint(-23, 39, lemlib::DriveSide::LEFT, 700, {.forwards = false});
+    intake.move_velocity(0);
+    chassis.moveToPoint(-23,39,2000, {.forwards=false,.maxSpeed=75});
+    pros::delay(1200);
+    mogo.set_value(true);
+    pros::delay(200);
+    chassis.moveToPoint(-6,14.5,2000, {.earlyExitRange=3});
+    intake.move_velocity(600);
+    chassis.turnToPoint(-3,-10,1000, {});
+    chassis.moveToPoint(-3,-10,1500, {.minSpeed=100});
+    pros::delay(200);
+    chassis.turnToPoint(-23,39,1000, {.forwards=false});
+    chassis.moveToPoint(-23,39,1000, {.forwards=false,.minSpeed=90},false);
+    mogo.set_value(false);
+    /*
+    pros::delay(200);
+    chassis.turnToPoint(-24.5,7,1000, {});
+    chassis.moveToPoint(-24.5,7,2000, {.earlyExitRange=3});
+    intake.move_velocity(600);
+    chassis.turnToPoint(-4.5,-8,1000, {});
+    chassis.moveToPoint(-4.5,-8,2000, {.minSpeed=80});
+    left_dt.move_velocity(600);
+    right_dt.move_velocity(600);
+    pros::delay(200);
+    chassis.moveToPoint(-24.5,7,2000, {.earlyExitRange=3});
+    /*
+    chassis.setPose(62,19.5,-14);
+    intake.move(127);
+    rightDoinker.set_value(true);
+
+    chassis.moveToPoint(50, 53, 2000, {.minSpeed=75});
+    pros::delay(850);
+    doinkerMogo.set_value(true);
+    pros::delay(200);
+    intake.move_velocity(0);
+    chassis.moveToPoint(64, 28, 2000, {.forwards=false,.minSpeed=60});
+    pros::delay(880);
+    doinkerMogo.set_value(false);
+    rightDoinker.set_value(false);
+
+    chassis.turnToPoint(60, 44.5, 1000,{.forwards=false});
+    chassis.moveToPoint(60, 44.5, 2000, {.forwards=false,.maxSpeed=70});
+    pros::delay(700);
+    mogo.set_value(true);
+    intake.move(127);
+    chassis.moveToPoint(60, 42, 2000, {.maxSpeed=70});
+    pros::delay(300);
+    mogo.set_value(false);
+    /*
+    pros::delay(200);
+    mogo.set_value(false);
+    chassis.turnToPoint(24, 47, 500,{.forwards=false});
+    chassis.moveToPoint(24, 47, 2000, {.forwards=false,.maxSpeed=80});
+    pros::delay(800);
+    mogo.set_value(true);
+    chassis.moveToPose(72, 0, 170, 2000, {.maxSpeed=80});
+    */
+  }
+
+  float wallDistance (bool left) {
+    if (left) {
+        float distancemm = mogoLeft.get();
+        pros::lcd::print(4, "Raw Distance: %f", distancemm); // Use %f for float
+        float distanceIn = distancemm / 25.4 + 6.25;
+        pros::lcd::print(5, "Distance: %f", distanceIn); // Use %f for float
+        return distanceIn;
+      } else {
+      float distancemm = mogoRight.get();
+      pros::lcd::print(4, "Raw Distance: %d", distancemm);
+      float distanceIn = distancemm / 25.4 + 6.25;
+      pros::lcd::print(5, "Distance: %d", distanceIn);
+      return distanceIn;
+      }
+    }
+    
+    
+    void AutonSkills() {
+      left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
+      right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
+      //initial setup
+      ladybrown.set_zero_position(0, 200);
+      chassis.setPose(0,9.25,0);
+      mogo.set_value(false);
+      //scoring first wall stake ring
+      intake.move(127);
+      pros::delay(500);
+      //setting up for mogo
+      chassis.moveToPoint(0, 22, 700);
+      //turning and clamping to mogo
+      chassis.turnToHeading(-90,600,{},false);
+      chassis.moveToPose(22, 24, -90, 1000, {.forwards = false});
+      pros::delay(700);
+      mogo.set_value(true);
+      chassis.turnToHeading(0,500,{});
+      chassis.moveToPose(25, 46, 0, 500,{.minSpeed=100});
+      chassis.turnToHeading(33,500,{});
+      chassis.moveToPoint(48, 94, 2000, {.minSpeed=100});
+      //chassis.moveToPoint(60, 115,  1800, {});
+      //pros::delay(1150);
+      pros::delay(1400);
+      ladybrown.move_relative(-143, 110);
+      chassis.moveToPose(40, 72, 45,1800,{.forwards=false,.earlyExitRange=2});
+      pros::delay(1200);
+      intake.move_velocity(0);
+      ladybrown.move_absolute(-900, 110);
+      chassis.turnToHeading(90,500,{},false);
+      intake.move_velocity(600);
+      chassis.setPose(chassis.getPose().x,wallDistance(false),chassis.getPose().theta);
+      chassis.moveToPose(72, 72, 90, 1500, {.maxSpeed=70},false);
+      ladybrown.move_absolute(-900, 110);
+      chassis.moveToPoint(48, 72, 800, {.forwards=false});
+      chassis.turnToHeading(180,500);
+      intake.move_velocity(600);
+      ladybrown.move_absolute(0, 200);
+      chassis.moveToPoint(48, 14, 2000,{.maxSpeed=80},false);
+    
+      pros::delay(200);
+      chassis.turnToHeading(75,500);
+    
+      chassis.moveToPoint(60, 24,  700);
+      chassis.moveToPose(62, 10, -45, 2000, {.forwards=false},false);
+      mogo.set_value(false);
+      ladybrown.move_absolute(-143, 400);
+      chassis.moveToPose(50, 120, 0, 2500, {.lead=0.4,.earlyExitRange=1});
+      chassis.turnToHeading(0,500,{},false);
+      chassis.setPose(70-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+      chassis.moveToPose(24, 132, 115, 2000, {.forwards=false,.earlyExitRange=1});
+      pros::delay(1500);
+      mogo.set_value(true);
+      chassis.turnToHeading(80,500);
+      rightDoinker.set_value(true);
+      pros::delay(200);
+      chassis.moveToPose(53, 135, 81, 1000, {.minSpeed=80,.earlyExitRange=1},false);
+      intake.move_velocity(0);
+      chassis.turnToHeading(150, 1000,{},false);
+      rightDoinker.set_value(false);
+      ladybrown.move_absolute(-600, 110);
+      pros::delay(200);
+      chassis.turnToHeading(225, 500,{});
+      chassis.moveToPose(62, 134, 225, 1000, {.forwards=false,.minSpeed=80,.earlyExitRange=1},false);
+      mogo.set_value(false);
+      chassis.moveToPose(48, 120, 225, 1500, {.minSpeed=80,.earlyExitRange=1});
+      chassis.turnToHeading(90, 500,{});
+      chassis.moveToPose(0, 120, 90, 3000, {.forwards=false,.maxSpeed=80,.earlyExitRange=1});
+      intake.move_velocity(-600);
+      pros::delay(1700);
+      mogo.set_value(true);
+      chassis.turnToHeading(0, 500,{},false);
+      intake.move_velocity(0);
+      chassis.setPose(72-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+      chassis.moveToPose(0, 144, 0, 1200, {.maxSpeed=50,.earlyExitRange=1},false);
+      chassis.moveToPose (0,chassis.getPose().y-7,chassis.getPose().theta,1500,{.forwards=false,.minSpeed =80});
+      pros::delay(800);
+      ladybrown.move_absolute(-1400, 200);
+      while (ladybrown.get_actual_velocity()>20) {
+        pros::delay(2);
+      }
+      chassis.moveToPose(0, 120, 0, 1000, {.forwards=false, .minSpeed =80, .earlyExitRange=1});
+      ladybrown.move_absolute(0, 400);
+      chassis.turnToHeading(135, 1000,{});
+      pros::delay(200);
+      intake.move_velocity(600);
+      chassis.moveToPose(24, 96, 135, 1500, {.maxSpeed=50,.earlyExitRange=1});
+      chassis.turnToHeading(225, 1000,{},false);
+      intake.move_velocity(0);
+      
+      chassis.moveToPose(-24, 48, 225, 2500,{.maxSpeed=90,.minSpeed=80,.earlyExitRange=2});
+      chassis.moveToPose(-48, 24, 225, 3000,{.maxSpeed=70});
+      intake.move_velocity(600);
+      chassis.turnToHeading(180, 500);
+      //chassis.setPose(-70+wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+      chassis.moveToPoint(-48, 12, 2000,{.maxSpeed=80},false);
+    
+      pros::delay(200);
+      chassis.turnToHeading(-75,500);
+    
+      chassis.moveToPoint(-60, 24,  700);
+      chassis.moveToPose(-62, 10, 45, 2000, {.forwards=false},false);
+      mogo.set_value(false);
+      /*
+      chassis.moveToPose(-48, 24, 45, 1000, {},false);
+      chassis.turnToHeading(-90, 500,{},false);
+      chassis.setPose(chassis.getPose().x,wallDistance(true),chassis.getPose().theta);
+      chassis.moveToPose(-24, 24, -90, 2000, {.forwards=false},false);
+      pros::delay(600);
+      mogo.set_value(true);
+    
+      /*
+      chassis.moveToPoint(48, 24,  700,{},false);
+    
+      chassis.turnToHeading(90,500);
+      chassis.moveToPose(-25, 24, 90, 1700, {.forwards=false,.maxSpeed=90},false);
+      mogo.set_value(true);
+      chassis.setPose(chassis.getPose().x, wallDistance(false), chassis.getPose().theta);
+      pros::delay(100);
+      chassis.turnToHeading(0,700,{},false);
+      chassis.setPose(-wallDistance(false)+72,chassis.getPose().y , chassis.getPose().theta);
+      chassis.moveToPose(-24, 46, 0, 700,{.minSpeed=100},false);
+      chassis.moveToPose(-48, 96, 0,1500, {.lead=0.3,.minSpeed=100});
+      chassis.moveToPoint(-60, 115,  1800, {});
+      pros::delay(1150);
+      ladybrown.move_relative(-143, 110);
+      chassis.moveToPose(-40, 72, -30,1800,{.forwards=false});
+      chassis.turnToHeading(-90,500,{},false);
+      chassis.setPose(chassis.getPose().x,wallDistance(true),chassis.getPose().theta);
+      chassis.moveToPose(-72, 72, -90, 2000, {.maxSpeed=70});
+      //110 because atharvi wanted it 
+      pros::delay (1000);
+      intake.move_velocity(0);
+      ladybrown.move_relative(-1200, 200);
+      pros::delay(1000);
+      ladybrown.move_relative(1200, 200);
+      pros::delay(100);
+      intake.move_velocity(600);
+      pros::delay(1000);
+      intake.move_velocity(0);
+      pros::delay(500);
+      ladybrown.move_relative(-1200, 200);
+      pros::delay(500);
+    
+      chassis.setPose(chassis.getPose().x,wallDistance(true),chassis.getPose().theta);
+      chassis.moveToPoint(-48, 72, 800, {.forwards=false});
+      chassis.turnToHeading(180,500);
+      intake.move_velocity(600);
+      ladybrown.move_absolute(0, 200);
+      chassis.moveToPoint(-45, 12, 2000,{.maxSpeed=80},false);
+    
+      pros::delay(200);
+      chassis.turnToHeading(-75,500);
+    
+      chassis.moveToPoint(-60, 24,  700);
+      chassis.moveToPose(-62, 10, 45, 2000, {.forwards=false},false);
+      mogo.set_value(false);
+    
+      intake.move_velocity(0);
+      chassis.moveToPose(0, 72, 45, 2000, {.earlyExitRange=2});
+      chassis.moveToPose(24, 96, 45, 2500, {.maxSpeed=70});
+      pros::delay(500);
+      intake.move_velocity(600);
+      pros::delay(500);
+      chassis.moveToPose(24, 120, 0, 1200, {});
+      intake.move_velocity(0);
+      chassis.turnToHeading(90,500,{},false);
+      chassis.setPose(chassis.getPose().x,144-wallDistance(true),chassis.getPose().theta);
+      chassis.moveToPose(0, 120, 90, 1000, {.forwards=false});
+      pros::delay(1000);
+      mogo.set_value(true);
+      intake.move_velocity(600);
+      chassis.moveToPose(48, 120, 90, 2800, {});
+      chassis.turnToHeading(0,500, {},false);
+      chassis.setPose(72-wallDistance(false),chassis.getPose().y,chassis.getPose().theta);
+      chassis.moveToPose(chassis.getPose().x, 132, 0, 2800, {.minSpeed=90});
+      chassis.turnToHeading(-85, 500,{},false);
+      mogo.set_value(false);
+      chassis.moveToPose(60, 132, -85, 2800, {.forwards=false}, false);
+      chassis.moveToPose(-24, 132, -85, 2800, {.lead =0.8,.minSpeed=90,.earlyExitRange=5});
+      chassis.moveToPose(-72, 144, -85, 2800,{.minSpeed=90,.earlyExitRange=7});
+      intake.move_velocity(-600);
+      ladybrown.move_relative(-1200, 200);
+      chassis.moveToPose(0, 72, -45, 2800,{.forwards=false,.minSpeed=90});
+      */
+    }

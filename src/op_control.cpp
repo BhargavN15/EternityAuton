@@ -121,10 +121,12 @@ void liftControl() {
 }
 
 void handleLbCommands() {
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
         ladybrown.move(-127);
+        intake.move_velocity(0);
+        intake_on = false;
         manualControl = true;
-    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
         ladybrown.move(127);
         manualControl = true; 
     } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
@@ -179,7 +181,7 @@ void handleOtherDoinkerCommands() {
 
 
 void handleMogoCommands() {
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
     if (_isMogoEngaged == false) {
       mogo.set_value(true);
       _isMogoEngaged = true;

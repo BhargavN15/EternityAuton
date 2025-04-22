@@ -44,7 +44,7 @@ inline lemlib::ControllerSettings lateral_controller(8,//oportional gain (kP)
                                           50, // small error range timeout, in milliseconds
                                            1, // large error1range, in inches
                                          200, // large error range timeout, in milliseconds
-                                              9// maximum acceleration (slew)
+                                              6// maximum acceleration (slew)
 );
 
 // angular PID controller
@@ -88,6 +88,7 @@ inline pros::adi::DigitalOut mogo('B');
 inline pros::adi::DigitalOut leftDoinker('D');
 inline pros::adi::DigitalOut intakeRaise('E');
 inline pros::adi::DigitalOut rightDoinker('A');
+inline pros::adi::DigitalOut doinkerMogo('C');
 inline pros::Optical intakeOptical(1);
 inline pros::Distance mogoRight(3);
 inline pros::Distance mogoLeft(4);

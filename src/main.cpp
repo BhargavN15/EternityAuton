@@ -62,8 +62,10 @@ void autonomous() {
   //tuningLateralPid();
   //simpleRedAwp();
   //redSevenRingNeg();
-  posRedRingRush();
+  //posRedRingRush();
   //intake.move_absolute(560+165, 600);
+  worldsGoalRush();
+  //AutonSkills();
 }
 
 void opcontrol() {
