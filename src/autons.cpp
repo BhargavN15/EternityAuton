@@ -644,18 +644,27 @@
     pros::lcd::print(5, "90: %.2f, -90: %.2f", fortyEightY, negFortyEightY);
   }
 
+  void redRingStopping () {
+    if (20 > intakeOptical.get_hue() || intakeOptical.get_hue() > 340 ) {
+      intake.move_velocity(0);
+    }
+  }
+
+  
+
   void worldsGoalRush () {
     chassis.setPose(0,0,0);
-    chassis.moveToPose(0, 25, 0,3000, {.minSpeed=95});
+    chassis.moveToPose(0, 38, 0,1300, {.earlyExitRange=3});
     intake.move(127);
+    pros::delay(250);
     rightDoinker.set_value(true);
+    pros::delay(800);
+    intake.move_velocity(0);
+    pros::delay(50);
     if (20 > intakeOptical.get_hue() || intakeOptical.get_hue() > 340 ) {
-    intake.move_velocity(0);
+      intake.move_velocity(0);
     }
-    pros::delay(950);
     doinkerMogo.set_value(true);
-    pros::delay(200);
-    intake.move_velocity(0);
     chassis.moveToPoint(0, 7,2000, {.forwards=false,.minSpeed=85},false);
     rightDoinker.set_value(false);
     doinkerMogo.set_value(false);
@@ -663,10 +672,9 @@
     chassis.moveToPoint(5,22,2000, {.forwards=false,.maxSpeed=85});
     pros::delay(600);
     mogo.set_value(true);
-    /*
     intake.move_velocity(600);
     chassis.moveToPoint(3,12.5,2000, {.minSpeed=85});
-    pros::delay(300);
+    pros::delay(200);
     mogo.set_value(false);
     chassis.swingToPoint(-23, 39, lemlib::DriveSide::LEFT, 700, {.forwards = false});
     intake.move_velocity(0);
@@ -677,11 +685,15 @@
     chassis.moveToPoint(-6,14.5,2000, {.earlyExitRange=3});
     intake.move_velocity(600);
     chassis.turnToPoint(-3,-10,1000, {});
-    chassis.moveToPoint(-3,-10,1500, {.minSpeed=100});
-    pros::delay(200);
+    chassis.moveToPoint(-3,-10,1000, {.minSpeed=100});
+
     chassis.turnToPoint(-23,39,1000, {.forwards=false});
     chassis.moveToPoint(-23,39,1000, {.forwards=false,.minSpeed=90},false);
-    mogo.set_value(false);
+    chassis.turnToPoint(16,40,1000, {});
+    ladybrown.move_absolute(-900, 200);
+    chassis.moveToPoint(16, 40, 3000, {},false);
+    ladybrown.move_absolute(-1100, 200);
+    //ladybrown.move_absolute(-1100, 200);
     /*
     pros::delay(200);
     chassis.turnToPoint(-24.5,7,1000, {});
