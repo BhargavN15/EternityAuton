@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Goal Rush",
+    "project_name": "Goal Rush Blue",
     "target": "v5",
     "templates": {
       "LemLib": {

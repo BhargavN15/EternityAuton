@@ -7,6 +7,7 @@
 
 bool _isMogoEngaged = false;
 
+/*
 bool isMogoCentered() {
   if (mogoRight.get_distance() < 5 && mogoLeft.get_distance() < 5) {
     return true;
@@ -31,7 +32,7 @@ void engageAutoClamp() {
     pros::Task clamp(&autoClamp);
   }
 }
-
+*/
 void handleArcade() {
 	  int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int rightX = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);

@@ -22,7 +22,9 @@ void tuningTurnPid();
 void tuningLateralPid();
 
 void isLBDown();
-void worldsGoalRush();
+
+void worldsGoalRushRed();
+void worldsGoalRushBlue();
 
 void redSevenRingNeg();
 

@@ -64,7 +64,7 @@ void autonomous() {
   //redSevenRingNeg();
   //posRedRingRush();
   //intake.move_absolute(560+165, 600);
-  worldsGoalRush();
+  worldsGoalRushBlue();
   //AutonSkills();
 }
 

@@ -1,5 +1,6 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "main.h"
+#include "op_control.hpp"
 #include "pros/llemu.hpp"
 #include "pros/rtos.hpp"
 #include "setup.hpp"
@@ -652,7 +653,7 @@
 
   
 
-  void worldsGoalRush () {
+  void worldsGoalRushRed () {
     chassis.setPose(0,0,0);
     chassis.moveToPose(0, 38, 0,1300, {.earlyExitRange=3});
     intake.move(127);
@@ -661,9 +662,6 @@
     pros::delay(800);
     intake.move_velocity(0);
     pros::delay(50);
-    if (20 > intakeOptical.get_hue() || intakeOptical.get_hue() > 340 ) {
-      intake.move_velocity(0);
-    }
     doinkerMogo.set_value(true);
     chassis.moveToPoint(0, 7,2000, {.forwards=false,.minSpeed=85},false);
     rightDoinker.set_value(false);
@@ -674,25 +672,28 @@
     mogo.set_value(true);
     intake.move_velocity(600);
     chassis.moveToPoint(3,12.5,2000, {.minSpeed=85});
-    pros::delay(200);
+    pros::delay(100);
     mogo.set_value(false);
     chassis.swingToPoint(-23, 39, lemlib::DriveSide::LEFT, 700, {.forwards = false});
     intake.move_velocity(0);
-    chassis.moveToPoint(-23,39,2000, {.forwards=false,.maxSpeed=75});
-    pros::delay(1200);
+    chassis.moveToPoint(-24,39,2000, {.forwards=false,.maxSpeed=75});
+    pros::delay(1100);
     mogo.set_value(true);
     pros::delay(200);
     chassis.moveToPoint(-6,14.5,2000, {.earlyExitRange=3});
     intake.move_velocity(600);
     chassis.turnToPoint(-3,-10,1000, {});
-    chassis.moveToPoint(-3,-10,1000, {.minSpeed=100});
-
+    chassis.moveToPoint(-3,-10,1500, {.minSpeed=100});
+    pros::delay(300);
     chassis.turnToPoint(-23,39,1000, {.forwards=false});
     chassis.moveToPoint(-23,39,1000, {.forwards=false,.minSpeed=90},false);
     chassis.turnToPoint(16,40,1000, {});
     ladybrown.move_absolute(-900, 200);
-    chassis.moveToPoint(16, 40, 3000, {},false);
+    intake.move_velocity(0);
+    chassis.moveToPose(15, 40, -244, 3000, {.lead=0.5});
+    pros::delay(2000);
     ladybrown.move_absolute(-1100, 200);
+
     //ladybrown.move_absolute(-1100, 200);
     /*
     pros::delay(200);
@@ -739,15 +740,58 @@
     */
   }
 
+  void worldsGoalRushBlue () {
+    _isAllianceColorBlue = true;
+    chassis.setPose(0,0,0);
+    chassis.moveToPose(0, 38, 0,1300, {.earlyExitRange=3});
+    intake.move(127);
+    pros::delay(250);
+    leftDoinker.set_value(true);
+    pros::delay(800);
+    intake.move_velocity(0);
+    pros::delay(50);
+    doinkerMogo.set_value(true);
+    chassis.moveToPoint(0, 7,2000, {.forwards=false,.minSpeed=85},false);
+    leftDoinker.set_value(false);
+    doinkerMogo.set_value(false);
+    chassis.turnToPoint(-5,22,1000, {.forwards=false});
+    chassis.moveToPoint(-5,22,2000, {.forwards=false,.maxSpeed=85});
+    pros::delay(600);
+    mogo.set_value(true);
+    intake.move_velocity(600);
+    chassis.moveToPoint(-3,12.5,2000, {.minSpeed=85});
+    pros::delay(100);
+    mogo.set_value(false);
+    chassis.swingToPoint(23, 39, lemlib::DriveSide::LEFT, 700, {.forwards = false});
+    intake.move_velocity(0);
+    chassis.moveToPoint(24,39,2000, {.forwards=false,.maxSpeed=75});
+    pros::delay(1100);
+    mogo.set_value(true);
+    pros::delay(200);
+    chassis.moveToPoint(6,14.5,2000, {.earlyExitRange=3});
+    intake.move_velocity(600);
+    chassis.turnToPoint(3,-10,1000, {});
+    chassis.moveToPoint(3,-10,1500, {.minSpeed=100});
+    pros::delay(300);
+    chassis.turnToPoint(23,39,1000, {.forwards=false});
+    chassis.moveToPoint(23,39,1000, {.forwards=false,.minSpeed=90},false);
+    chassis.turnToPoint(-16,40,1000, {});
+    ladybrown.move_absolute(-900, 200);
+    intake.move_velocity(0);
+    chassis.moveToPose(-15, 40, 244, 3000, {.lead=0.5});
+    pros::delay(2000);
+    ladybrown.move_absolute(-1100, 200);
+  }
+
   float wallDistance (bool left) {
     if (left) {
-        float distancemm = mogoLeft.get();
-        pros::lcd::print(4, "Raw Distance: %f", distancemm); // Use %f for float
+        float distancemm = distanceLeft.get();
+        pros::lcd::print(4, "Raw Distance: %f", distancemm); 
         float distanceIn = distancemm / 25.4 + 6.25;
-        pros::lcd::print(5, "Distance: %f", distanceIn); // Use %f for float
+        pros::lcd::print(5, "Distance: %f", distanceIn); 
         return distanceIn;
       } else {
-      float distancemm = mogoRight.get();
+      float distancemm = distanceRight.get();
       pros::lcd::print(4, "Raw Distance: %d", distancemm);
       float distanceIn = distancemm / 25.4 + 6.25;
       pros::lcd::print(5, "Distance: %d", distanceIn);
@@ -855,7 +899,6 @@
     
       pros::delay(200);
       chassis.turnToHeading(-75,500);
-    
       chassis.moveToPoint(-60, 24,  700);
       chassis.moveToPose(-62, 10, 45, 2000, {.forwards=false},false);
       mogo.set_value(false);
