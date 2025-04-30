@@ -84,10 +84,10 @@ inline lemlib::Chassis chassis(drivetrain, // drivetrain settings
 
 inline pros::Motor intake(-10, pros::MotorGearset::blue);
 inline pros::MotorGroup ladybrown({-12, 21});
-inline pros::adi::DigitalOut mogo('B');
+inline pros::adi::DigitalOut mogo('E');
 inline pros::adi::DigitalOut leftDoinker('D');
-inline pros::adi::DigitalOut intakeRaise('E');
-inline pros::adi::DigitalOut rightDoinker('A');
+inline pros::adi::DigitalOut intakeRaise('B');
+inline pros::adi::DigitalOut rightDoinker('C');
 inline pros::Optical intakeOptical(1);
-inline pros::Distance mogoRight(3);
-inline pros::Distance mogoLeft(4);
+inline pros::Distance intakeDistance(4);
+inline pros::Distance mogoLeft(3);

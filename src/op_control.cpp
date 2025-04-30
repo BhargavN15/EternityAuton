@@ -7,7 +7,7 @@
 
 bool _isMogoEngaged = false;
 
-bool isMogoCentered() {
+/*bool isMogoCentered() {
   if (mogoRight.get_distance() < 5 && mogoLeft.get_distance() < 5) {
     return true;
   } else {
@@ -30,7 +30,7 @@ void engageAutoClamp() {
   if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
     pros::Task clamp(&autoClamp);
   }
-}
+}*/
 
 void handleArcade() {
 	  int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
@@ -315,8 +315,12 @@ void handleConveyor2() {
     return;
   }
 
-  int PROXIMITY_THRESHOLD = 200;
 
+  int PROXIMITY_THRESHOLD = 150;
+
+  // we create variables for the current proximity and hue
+  // readings from the optical sensor so we can use them 
+  // later to check if a ring is there
   int currentProximity = intakeOptical.get_proximity();
   double currentHue = intakeOptical.get_hue();
 
@@ -329,29 +333,23 @@ void handleConveyor2() {
                                    !_isAllianceColorBlue && isRingBlue(currentHue);
   
       pros::lcd::print(4, "P:%d,H:%f,D:%d", currentProximity, currentHue, shouldRingBeDiscarded ? 1 : 0);
-  
-      if (shouldRingBeDiscarded) { 
-        /*while (currentProximity > PROXIMITY_THRESHOLD) {
-          currentProximity = intakeOptical.get_proximity();
-          pros::delay(10);
+      
+      
+      if (shouldRingBeDiscarded) {
+        while (intakeDistance.get_distance() > 50) {
+          pros::delay(5);
+          return;
         }
-        intake_on = false;
+        while (intakeDistance.get_distance() < 50) {
+          pros::delay(5);
+          return;
+        }
         intake.move(0);
-        intake.move_relative(-300, 600);*/
-        pros::delay(50);
-        intake_on = false;
-        intake.move(0);
-        
-        
-        
-        /*pros::delay(100);
-        intake_on = false;
-        intake.move(0);
-        pros::delay(250);
+        pros::delay(200);
         intake.move(127);
-        intake_on = true;*/
       }
-    }
+
+  }
 }
 
 void wrapHandleConveyor() {

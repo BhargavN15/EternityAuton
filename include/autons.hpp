@@ -23,3 +23,4 @@ void tuningLateralPid();
 void isLBDown();
 
 void redSevenRingNeg();
+void blueSevenRingNeg();

@@ -11,6 +11,7 @@ void PositionTracker() {
 
 		pros::lcd::print(2, "Hue: %.2f, Prox: %d", intakeOptical.get_hue(), intakeOptical.get_proximity());
 		pros::lcd::print(3, "Pos: %d", intakePosition);
+    pros::lcd::print(5,"Dist: %.2f", intakeDistance.get_distance());
         pros::delay(10); // Delay to avoid overloading the system
 
         pros::delay(10); // Delay to avoid overloading the system
@@ -60,9 +61,10 @@ void autonomous() {
   //selector.run_auton();
   //tuningTurnPid();
   //tuningLateralPid();
-  //simpleRedAwp();
+  //blueSevenRingNeg();
+  posBlueRingRush();
   //redSevenRingNeg();
-  posRedRingRush();
+  //posRedRingRush();
   //intake.move_absolute(560+165, 600);
 }
 
