@@ -3,6 +3,7 @@
 
 
 // drive controls
+#include "autons.hpp"
 void handleArcade();
 void handleTank();
 //void handleDriveCommands();
@@ -30,3 +31,5 @@ inline bool _isAllianceColorBlue = false;
 void wrapHandleLbCommands();
 
 void engageAutoClamp();
+
+float wallDistance();

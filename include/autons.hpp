@@ -28,4 +28,5 @@ void worldsGoalRushBlue();
 
 void redSevenRingNeg();
 
+float wallDistance();
 void AutonSkills();
