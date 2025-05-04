@@ -33,3 +33,7 @@ void wrapHandleLbCommands();
 void engageAutoClamp();
 
 float wallDistance();
+
+void doinkerMogoClamp();
+
+void rumble();

@@ -1,6 +1,7 @@
 #include "main.h"
 #include "autons.hpp"
 #include "op_control.hpp"
+#include "pros/rtos.hpp"
 #include "robodash/api.h" 
 
 void PositionTracker() {
@@ -36,11 +37,11 @@ rd::Selector selector({
 rd::Console console;
 
 void initialize() {
-	//pros::lcd::initialize();
+	pros::lcd::initialize();
 	pros::Task pos(&PositionTracker);	
   chassis.calibrate();
-	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
-	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
 	ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 
   selector.on_select([](std::optional<rd::Selector::routine_t> routine) {
@@ -64,7 +65,7 @@ void competition_initialize() {
 
 void autonomous() {
   pros::Task ColorSort(&wrapHandleConveyor);
-  selector.run_auton();
+  //selector.run_auton();
   //tuningTurnPid();
   //tuningLateralPid();
   //simpleRedAwp();
@@ -72,16 +73,17 @@ void autonomous() {
   //posRedRingRush();
   //intake.move_absolute(560+165, 600);
   //worldsGoalRushBlue();
-  //AutonSkills();
+  AutonSkills();
 }
 
 void opcontrol() {
 ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
-left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
-right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
 //intake.move_absolute(560+165, 600);
 pros::Task  LB(&wrapHandleLbCommands);
 pros::Task ColorSort(&wrapHandleConveyor);
+pros::Task Rumble(&rumble);
 	while (true) {
         //wallDistance(true);
         //engageAutoClamp();
@@ -91,6 +93,7 @@ pros::Task ColorSort(&wrapHandleConveyor);
 	      handleMogoCommands();
         handleAllianceColorToggle();
         neelDrive();
+        doinkerMogoClamp();
 		pros::delay(20);
 	}
 }

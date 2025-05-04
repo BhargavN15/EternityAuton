@@ -66,7 +66,7 @@ void handleIntakeCommands() {
             intake_on = false;          
         }
     }
-    
+  
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
         if (!intake_back) {
             intake.move_velocity(-600); 
@@ -92,8 +92,8 @@ void handleIntakeCommands() {
 
 
 const int numStates = 2;
-int states[numStates] = {0, -245};
-int descorePos = -1050;
+int states[numStates] = {0, -250};
+int descorePos = -1150;
 int currState = 0;
 int target = 0;
 double kp = 0.35;
@@ -156,7 +156,7 @@ void wrapHandleLbCommands() {
 
 bool _isDoinkerEngaged = false;
 void handleDoinkerCommands() {
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
     if (_isDoinkerEngaged == false) {
       leftDoinker.set_value(true);
       _isDoinkerEngaged = true;
@@ -169,7 +169,7 @@ void handleDoinkerCommands() {
 
 bool _isOtherDoinkerEngaged = false;
 void handleOtherDoinkerCommands() {
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
     if (_isOtherDoinkerEngaged == false) {
       rightDoinker.set_value(true);
       _isOtherDoinkerEngaged = true;
@@ -177,6 +177,19 @@ void handleOtherDoinkerCommands() {
       rightDoinker.set_value(false);
       _isOtherDoinkerEngaged = false;
     }
+  }
+}
+
+bool doinkerMogoEngaged = false;
+void doinkerMogoClamp() {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1) && master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      if (doinkerMogoEngaged == false) {
+        doinkerMogo.set_value(true);
+        doinkerMogoEngaged = true;
+      } else {
+        doinkerMogo.set_value(false);
+        doinkerMogoEngaged = false;
+      }
   }
 }
 
@@ -201,6 +214,7 @@ void handleAllianceColorToggle() {
     pros::lcd::print(6, "Discarding %s rings",
                      _isAllianceColorBlue ? "red" : "blue");
   }
+  master.print( 0,0, "Color Sort %s", _isAllianceColorBlue ? "BLUE" : "RED!");
 }
 
 bool isRingBlue(double ringHue) {
@@ -371,4 +385,13 @@ void neelDrive() {
 
 void garyDrive() {
   handleTank();
+}
+
+void rumble() {
+  for (int i = 60; i > 0; i--) {
+    if (i == 10) {
+      master.rumble("--");
+    }
+    pros::delay (1000);
+  }
 }
