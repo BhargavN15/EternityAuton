@@ -308,6 +308,22 @@ void handleConveyor1() {
   }
 }
 
+bool isRingDetected() {
+  if (intakeDistance_1.get_distance() < 50 || intakeDistance_2.get_distance() < 50) {
+    return true;
+  } else{
+    return false;
+  }
+}
+
+int ringDistance_1() {
+  return intakeDistance_1.get();
+} 
+
+int ringDistance_2() {
+  return intakeDistance_2.get();
+} 
+
 void handleConveyor2() {
   intakeOptical.set_led_pwm(100);
 
@@ -333,20 +349,21 @@ void handleConveyor2() {
                                    !_isAllianceColorBlue && isRingBlue(currentHue);
   
       pros::lcd::print(4, "P:%d,H:%f,D:%d", currentProximity, currentHue, shouldRingBeDiscarded ? 1 : 0);
-      
+
       
       if (shouldRingBeDiscarded) {
-        while (intakeDistance.get_distance() > 50) {
+        while (intakeDistance_1.get() > 100 || intakeDistance_2.get() > 100) {
           pros::delay(5);
-          return;
         }
-        while (intakeDistance.get_distance() < 50) {
+        pros::lcd::print(6, "ring detected");
+        while (intakeDistance_1.get() < 100 || intakeDistance_2.get() < 100) {
           pros::delay(5);
-          return;
         }
+        //pros::lcd::print(7, "ring passed, %d", intakeDistance.get());
         intake.move(0);
-        pros::delay(200);
-        intake.move(127);
+        pros::delay(100);
+        intake.move(600);
+        //intake.move(127);
       }
 
   }
@@ -354,8 +371,8 @@ void handleConveyor2() {
 
 void wrapHandleConveyor() {
 	while (true) {
-		handleConveyor1();
-    //handleConveyor2();
+		//handleConveyor1();
+    handleConveyor2();
 		pros::delay(10);
 	}
 }

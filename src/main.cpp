@@ -2,6 +2,7 @@
 #include "autons.hpp"
 #include "op_control.hpp"
 #include "robodash/api.h" 
+#include "setup.hpp"
 
 void PositionTracker() {
     while (true) {
@@ -11,9 +12,6 @@ void PositionTracker() {
 
 		pros::lcd::print(2, "Hue: %.2f, Prox: %d", intakeOptical.get_hue(), intakeOptical.get_proximity());
 		pros::lcd::print(3, "Pos: %d", intakePosition);
-    pros::lcd::print(5,"Dist: %.2f", intakeDistance.get_distance());
-        pros::delay(10); // Delay to avoid overloading the system
-
         pros::delay(10); // Delay to avoid overloading the system
     }
 }
@@ -22,16 +20,25 @@ void PositionTracker() {
 rd::Selector selector({
   {"Solo Awp Red", &simpleRedAwp},
   {"Solo Awp Blue", &simpleBlueAwp},
-  {"Neg Red Quals", &negRedQuals},
-  {"Neg Blue Quals", &negBlueQuals},
-  {"Pos Red", &posRed},
+  {"Neg Red", &redSevenRingNeg},
+  {"Neg Blue", &blueSevenRingNeg},
+  {"Quals Neg Red", &Q_redSevenRingNeg},
+  {"Quals Neg Blue", &Q_blueSevenRingNeg},
+  {"Red Under Ladder", &posRedRingRush},
+  {"Blue Under Ladder", &posBlueRingRush},
+  {"Q Red Under Ladder", &Q_posRedRingRush},
+  {"Q Blue Under Ladder", &Q_posBlueRingRush},
+  {"Goal Rush Red", &worldsGoalRushRed},
+  {"Goal Rush Blue", &worldsGoalRushBlue},
+  {"Auton Skills", &autonSkills}
 });
 
 rd::Console console;
 
 void initialize() {
-	pros::lcd::initialize();
+	//pros::lcd::initialize();
 	pros::Task pos(&PositionTracker);	
+  //intakeOptical.set_integration_time(5);
   chassis.calibrate();
 	left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 	right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
@@ -58,20 +65,14 @@ void competition_initialize() {
 
 void autonomous() {
   pros::Task ColorSort(&wrapHandleConveyor);
-  //selector.run_auton();
-  //tuningTurnPid();
-  //tuningLateralPid();
-  //blueSevenRingNeg();
-  posBlueRingRush();
-  //redSevenRingNeg();
-  //posRedRingRush();
-  //intake.move_absolute(560+165, 600);
+  selector.run_auton();
 }
 
 void opcontrol() {
 ladybrown.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_HOLD);
 left_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
 right_dt.set_brake_mode_all(pros::motor_brake_mode_e::E_MOTOR_BRAKE_COAST);
+intakeRaise.set_value(false);
 //intake.move_absolute(560+165, 600);
 pros::Task  LB(&wrapHandleLbCommands);
 pros::Task ColorSort(&wrapHandleConveyor);
