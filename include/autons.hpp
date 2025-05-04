@@ -7,6 +7,9 @@ void simpleBlueAwp();
 void posRedRingRush();
 void posBlueRingRush();
 
+void Q_posRedRingRush();
+void Q_posBlueRingRush();
+
 void posRed();
 void posBlue();
 
@@ -23,10 +26,16 @@ void tuningLateralPid();
 
 void isLBDown();
 
-void worldsGoalRushRed();
-void worldsGoalRushBlue();
 
-void redSevenRingNeg();
 
 float wallDistance();
-void AutonSkills();
+void autonSkills();
+
+void redSevenRingNeg();
+void blueSevenRingNeg();
+
+void Q_redSevenRingNeg();
+void Q_blueSevenRingNeg();
+
+void worldsGoalRushBlue();
+void worldsGoalRushRed();

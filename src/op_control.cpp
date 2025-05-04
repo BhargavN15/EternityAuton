@@ -7,6 +7,33 @@
 
 bool _isMogoEngaged = false;
 
+/*bool isMogoCentered() {
+  if (mogoRight.get_distance() < 5 && mogoLeft.get_distance() < 5) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+void autoClamp() {
+  while (true) {
+    if (isMogoCentered()) {
+      mogo.set_value(true);
+      _isMogoEngaged = true;
+      break;
+    }
+  }
+} 
+
+
+void engageAutoClamp() {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+    pros::Task clamp(&autoClamp);
+  }
+}*/
+
+bool _isMogoEngaged = false;
+
 /*
 bool isMogoCentered() {
   if (mogoRight.get_distance() < 5 && mogoLeft.get_distance() < 5) {
@@ -66,7 +93,7 @@ void handleIntakeCommands() {
             intake_on = false;          
         }
     }
-  
+
     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
         if (!intake_back) {
             intake.move_velocity(-600); 
@@ -92,8 +119,10 @@ void handleIntakeCommands() {
 
 
 const int numStates = 2;
+
 int states[numStates] = {0, -250};
 int descorePos = -1150;
+
 int currState = 0;
 int target = 0;
 double kp = 0.35;
@@ -122,12 +151,12 @@ void liftControl() {
 }
 
 void handleLbCommands() {
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
         ladybrown.move(-127);
         intake.move_velocity(0);
         intake_on = false;
         manualControl = true;
-    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
         ladybrown.move(127);
         manualControl = true; 
     } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
@@ -194,8 +223,9 @@ void doinkerMogoClamp() {
 }
 
 
+
 void handleMogoCommands() {
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
     if (_isMogoEngaged == false) {
       mogo.set_value(true);
       _isMogoEngaged = true;
@@ -325,6 +355,23 @@ void handleConveyor1() {
   }
 }
 
+
+bool isRingDetected() {
+  if (intakeDistance_1.get_distance() < 50 || intakeDistance_2.get_distance() < 50) {
+    return true;
+  } else{
+    return false;
+  }
+}
+
+int ringDistance_1() {
+  return intakeDistance_1.get();
+} 
+
+int ringDistance_2() {
+  return intakeDistance_2.get();
+} 
+
 void handleConveyor2() {
   intakeOptical.set_led_pwm(100);
 
@@ -332,7 +379,13 @@ void handleConveyor2() {
     return;
   }
 
-  int PROXIMITY_THRESHOLD = 200;
+
+
+  int PROXIMITY_THRESHOLD = 150;
+
+  // we create variables for the current proximity and hue
+  // readings from the optical sensor so we can use them 
+  // later to check if a ring is there
 
   int currentProximity = intakeOptical.get_proximity();
   double currentHue = intakeOptical.get_hue();
@@ -346,35 +399,31 @@ void handleConveyor2() {
                                    !_isAllianceColorBlue && isRingBlue(currentHue);
   
       pros::lcd::print(4, "P:%d,H:%f,D:%d", currentProximity, currentHue, shouldRingBeDiscarded ? 1 : 0);
-  
-      if (shouldRingBeDiscarded) { 
-        /*while (currentProximity > PROXIMITY_THRESHOLD) {
-          currentProximity = intakeOptical.get_proximity();
-          pros::delay(10);
+
+      
+      if (shouldRingBeDiscarded) {
+        while (intakeDistance_1.get() > 100 || intakeDistance_2.get() > 100) {
+          pros::delay(5);
         }
-        intake_on = false;
+        pros::lcd::print(6, "ring detected");
+        while (intakeDistance_1.get() < 100 || intakeDistance_2.get() < 100) {
+          pros::delay(5);
+        }
+        //pros::lcd::print(7, "ring passed, %d", intakeDistance.get());
         intake.move(0);
-        intake.move_relative(-300, 600);*/
-        pros::delay(50);
-        intake_on = false;
-        intake.move(0);
-        
-        
-        
-        /*pros::delay(100);
-        intake_on = false;
-        intake.move(0);
-        pros::delay(250);
-        intake.move(127);
-        intake_on = true;*/
+        pros::delay(100);
+        intake.move(600);
+        //intake.move(127);
       }
-    }
+
+  }
+
 }
 
 void wrapHandleConveyor() {
 	while (true) {
-		handleConveyor1();
-    //handleConveyor2();
+		//handleConveyor1();
+    handleConveyor2();
 		pros::delay(10);
 	}
 }
@@ -395,3 +444,4 @@ void rumble() {
     pros::delay (1000);
   }
 }
+
